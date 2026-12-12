@@ -44,74 +44,16 @@
       {
         "tab": "Projects",
         "pages": [
-          "projects/index",
-          {
-            "group": "Claude Code CLI 复现",
-            "pages": [
-              "projects/claude-code-cli/index",
-              "projects/claude-code-cli/architecture",
-              "projects/claude-code-cli/features"
-            ]
-          },
-          {
-            "group": "AI 漫剧生成平台",
-            "pages": [
-              "projects/ai-comic/index",
-              "projects/ai-comic/harness",
-              "projects/ai-comic/pipeline"
-            ]
-          },
-          {
-            "group": "Bloub Avatar 拟态小团子",
-            "pages": [
-              "projects/bloub-avatar/index",
-              "projects/bloub-avatar/svg-interpolation",
-              "projects/bloub-avatar/export"
-            ]
-          },
-          {
-            "group": "AI 画廊 & 工作台",
-            "pages": [
-              "projects/ai-gallery/index",
-              "projects/ai-gallery/comfyui-api",
-              "projects/ai-gallery/batch-workflow"
-            ]
-          },
-          {
-            "group": "2D 虚拟试衣算法研究",
-            "pages": [
-              "projects/virtual-try-on/index",
-              "projects/virtual-try-on/normalizing-flow",
-              "projects/virtual-try-on/diffusion-adapter"
-            ]
-          },
-          {
-            "group": "Orca Git Graph",
-            "pages": [
-              "projects/orca-git-graph/index"
-            ]
-          }
+          "projects/ai-gallery/batch-workflow"
         ]
       },
       {
         "tab": "Blog",
         "pages": [
           {
-            "group": "Learn Harness Engineering",
-            "pages": [
-              "posts/learn-harness-engineering/index",
-              "posts/learn-harness-engineering/capable-not-reliable",
-              "posts/learn-harness-engineering/harness-definition",
-              "posts/learn-harness-engineering/repo-as-source-of-truth",
-              "posts/learn-harness-engineering/split-instructions",
-              "posts/learn-harness-engineering/cross-session-continuity",
-              "posts/learn-harness-engineering/initialize-before-work",
-              "posts/learn-harness-engineering/task-boundaries"
-            ]
-          },
-          {
             "group": "Articles",
             "pages": [
+              "posts/articles/learn-harness-engineering",
               "posts/2026-11/pi-durable",
               "posts/2026-11/pi-durable-hello",
               "posts/2026-11/orca-git-graph",
@@ -159,7 +101,76 @@
     },
     "indexing": "navigable"
   },
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/posts/learn-harness-engineering",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/index",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-1",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-2",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/capable-not-reliable",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/harness-definition",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/repo-as-source-of-truth",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/split-instructions",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/cross-session-continuity",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/initialize-before-work",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/learn-harness-engineering/task-boundaries",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-3",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-4",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-5",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-6",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-7",
+      "destination": "/posts/articles/learn-harness-engineering"
+    },
+    {
+      "source": "/posts/articles/learn-harness-engineering-8",
+      "destination": "/posts/articles/learn-harness-engineering"
+    }
+  ],
   "contextual": {
     "options": [
       "copy",
