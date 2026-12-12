@@ -42,58 +42,6 @@
         ]
       },
       {
-        "tab": "Projects",
-        "pages": [
-          "projects/index",
-          {
-            "group": "Claude Code CLI 复现",
-            "pages": [
-              "projects/claude-code-cli/index",
-              "projects/claude-code-cli/architecture",
-              "projects/claude-code-cli/features"
-            ]
-          },
-          {
-            "group": "AI 漫剧生成平台",
-            "pages": [
-              "projects/ai-comic/index",
-              "projects/ai-comic/harness",
-              "projects/ai-comic/pipeline"
-            ]
-          },
-          {
-            "group": "Bloub Avatar 拟态小团子",
-            "pages": [
-              "projects/bloub-avatar/index",
-              "projects/bloub-avatar/svg-interpolation",
-              "projects/bloub-avatar/export"
-            ]
-          },
-          {
-            "group": "AI 画廊 & 工作台",
-            "pages": [
-              "projects/ai-gallery/index",
-              "projects/ai-gallery/comfyui-api",
-              "projects/ai-gallery/batch-workflow"
-            ]
-          },
-          {
-            "group": "2D 虚拟试衣算法研究",
-            "pages": [
-              "projects/virtual-try-on/index",
-              "projects/virtual-try-on/normalizing-flow",
-              "projects/virtual-try-on/diffusion-adapter"
-            ]
-          },
-          {
-            "group": "Orca Git Graph",
-            "pages": [
-              "projects/orca-git-graph/index"
-            ]
-          }
-        ]
-      },
-      {
         "tab": "Blog",
         "pages": [
           {
