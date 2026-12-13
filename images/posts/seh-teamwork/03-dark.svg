@@ -1,0 +1,14 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" role="img" aria-label="示意图：所有数据库问题都流向同一位专家，其他人始终没有入口">
+          <rect x="30" y="20" width="150" height="26" rx="6" fill="#242220" stroke="#423e35"/><text x="105" y="38" text-anchor="middle" font-size="12.5" fill="#ece7db">数据库问题 1</text>
+          <rect x="30" y="62" width="150" height="26" rx="6" fill="#242220" stroke="#423e35"/><text x="105" y="80" text-anchor="middle" font-size="12.5" fill="#ece7db">数据库问题 2</text>
+          <rect x="30" y="104" width="150" height="26" rx="6" fill="#242220" stroke="#423e35"/><text x="105" y="122" text-anchor="middle" font-size="12.5" fill="#ece7db">数据库问题 3 …</text>
+          <path d="M180 33 C 300 33, 380 60, 470 70" fill="none" stroke="#d9905f" stroke-width="2"/>
+          <path d="M180 75 C 300 75, 380 75, 470 75" fill="none" stroke="#d9905f" stroke-width="2"/>
+          <path d="M180 117 C 300 117, 380 90, 470 80" fill="none" stroke="#d9905f" stroke-width="2"/>
+          <rect x="470" y="48" width="110" height="54" rx="10" fill="#2e2118" stroke="#d9905f"/>
+          <text x="525" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#ece7db">专家</text>
+          <text x="525" y="90" text-anchor="middle" font-size="11.5" fill="#a89f8d">最快 · 也最被困住</text>
+          <rect x="610" y="48" width="90" height="54" rx="10" fill="none" stroke="#423e35" stroke-dasharray="5 4"/>
+          <text x="655" y="72" text-anchor="middle" font-size="12.5" fill="#a89f8d">其他人</text>
+          <text x="655" y="90" text-anchor="middle" font-size="11.5" fill="#a89f8d">始终没入口</text>
+        </svg>

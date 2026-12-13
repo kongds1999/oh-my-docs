@@ -1,0 +1,8 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" role="img" aria-label="示意图：棋盘上一步棋同时影响当前吃子与后续棋形">
+          <g stroke="#423e35"><rect x="270" y="15" width="180" height="90" fill="#242220"/><path d="M315 15 V105 M360 15 V105 M405 15 V105 M270 45 H450 M270 75 H450"/></g>
+          <circle cx="337" cy="60" r="13" fill="#d9905f"/><circle cx="382" cy="30" r="13" fill="#ece7db"/><circle cx="427" cy="60" r="13" fill="none" stroke="#423e35" stroke-dasharray="4 3"/>
+          <text x="150" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ece7db">眼前：这步吃没吃子</text>
+          <text x="150" y="77" text-anchor="middle" font-size="12" fill="#a89f8d">今天的产出与义务</text>
+          <text x="570" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ece7db">后面：棋形是活还是死</text>
+          <text x="570" y="77" text-anchor="middle" font-size="12" fill="#a89f8d">明天的能力分布</text>
+        </svg>

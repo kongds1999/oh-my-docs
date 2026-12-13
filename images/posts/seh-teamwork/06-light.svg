@@ -1,0 +1,11 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" role="img" aria-label="示意图：一道家族菜的做法只在奶奶脑中，家人面临记下来、教给别人或接受失传的选择">
+          <rect x="60" y="35" width="170" height="70" rx="10" fill="#f8ede3" stroke="#d4d0c3"/>
+          <text x="145" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#24221d">奶奶</text>
+          <text x="145" y="86" text-anchor="middle" font-size="12" fill="#6f6a5e">唯一会做这道菜的人</text>
+          <text x="290" y="75" text-anchor="middle" font-size="13" fill="#9a4a1f" font-weight="700">→ 怎么办？</text>
+          <rect x="360" y="18" width="300" height="104" rx="10" fill="#ffffff" stroke="#d4d0c3"/>
+          <text x="375" y="42" font-size="13" fill="#24221d">· 写成菜谱（外化）</text>
+          <text x="375" y="64" font-size="13" fill="#24221d">· 教给家人（分散）</text>
+          <text x="375" y="86" font-size="13" fill="#24221d">· 留着只她做（保留，有意依赖）</text>
+          <text x="375" y="108" font-size="13" fill="#24221d">· 或接受以后吃不到（有意放弃）</text>
+        </svg>

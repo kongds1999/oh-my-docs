@@ -1,0 +1,9 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" role="img" aria-label="示意图：导航系统负责计算航线，船长负责决定是否改航并为后果负责">
+          <rect x="50" y="30" width="260" height="70" rx="10" fill="#e9f1f7" stroke="#d4d0c3"/>
+          <text x="180" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#24221d">导航系统</text>
+          <text x="180" y="82" text-anchor="middle" font-size="12" fill="#6f6a5e">算路线 · 汇总信息 · 提示风险</text>
+          <text x="360" y="70" text-anchor="middle" font-size="16" fill="#9a4a1f">≠</text>
+          <rect x="410" y="30" width="260" height="70" rx="10" fill="#f8ede3" stroke="#d4d0c3"/>
+          <text x="540" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#24221d">船长</text>
+          <text x="540" y="82" text-anchor="middle" font-size="12" fill="#6f6a5e">决定改航 · 平衡利益 · 为结果负责</text>
+        </svg>

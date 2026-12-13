@@ -1,0 +1,7 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" role="img" aria-label="示意图：观察河流应定位淤塞与瓶颈，而不是统计每人舀水次数">
+          <path d="M30 65 C 180 45, 300 80, 430 60 S 640 55, 690 65" fill="none" stroke="#1f5f8b" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="430" cy="60" rx="34" ry="16" fill="#f8ede3" stroke="#9a4a1f"/>
+          <text x="430" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#843c15">堵点：总卡在这里</text>
+          <text x="140" y="105" text-anchor="middle" font-size="12.5" fill="#6f6a5e">✕ 数每人舀了多少桶（提交数、代码行数）</text>
+          <text x="600" y="105" text-anchor="middle" font-size="12.5" fill="#6f6a5e">○ 看哪里总被卡、总等少数人</text>
+        </svg>

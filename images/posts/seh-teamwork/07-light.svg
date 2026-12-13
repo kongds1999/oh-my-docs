@@ -1,0 +1,10 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 145" role="img" aria-label="示意图：可购买的模型能力像自来水，水源与管网对应必须自养的判断与语境">
+          <rect x="40" y="30" width="190" height="80" rx="10" fill="#e9f1f7" stroke="#d4d0c3"/>
+          <text x="135" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#24221d">可买的智能</text>
+          <text x="135" y="84" text-anchor="middle" font-size="12" fill="#6f6a5e">按需购买 · 可复制 · 可替换</text>
+          <path d="M230 70 H 400" stroke="#d4d0c3" stroke-width="4"/>
+          <text x="315" y="58" text-anchor="middle" font-size="12" fill="#6f6a5e">管道 = 语境、流程、协调</text>
+          <rect x="400" y="30" width="280" height="80" rx="10" fill="#e9f4ec" stroke="#d4d0c3"/>
+          <text x="540" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#24221d">必须自养的能力（水源）</text>
+          <text x="540" y="80" text-anchor="middle" font-size="12" fill="#6f6a5e">决定做什么 · 领域语境 · 权衡 · 担责</text>
+        </svg>

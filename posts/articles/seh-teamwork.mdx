@@ -17,10 +17,26 @@ date: 2026-12-13
 
 出处是 James C. Davis《The Software Engineering Handbook》（《软件工程手册》）的第三部分 Teamwork。文中的定义、决策框与英文原句均引自这部分论述，比喻是为帮助理解所作的转述。原文链接见文末。
 
-```mermaid
-flowchart LR
-  person["工程师\n贡献能力"] --> combine["协调\n结合能力"] --> manage["管理\n分配 · 维持 · 发展"]
-```
+<div className="seh-layers">
+  <div className="seh-layer seh-l1">
+    <div className="seh-ltag">第一层</div>
+    <div className="seh-lname">工程师</div>
+    <div className="seh-len">Contribute</div>
+    <p>贡献能力<br />个人会什么、能判断什么</p>
+  </div>
+  <div className="seh-layer seh-l2">
+    <div className="seh-ltag">第二层</div>
+    <div className="seh-lname">协调</div>
+    <div className="seh-len">Combine</div>
+    <p>结合能力<br />让多份贡献彼此兼容</p>
+  </div>
+  <div className="seh-layer seh-l3">
+    <div className="seh-ltag">第三层</div>
+    <div className="seh-lname">管理</div>
+    <div className="seh-len">Allocate · Sustain · Develop</div>
+    <p>分配、维持、发展能力<br />决定能力用在哪、如何长大</p>
+  </div>
+</div>
 
 **工程师贡献能力。** 「能力」远不只是写代码的速度，还包括学习、判断、理解系统、赋能他人。看错了这一层，后面全会算错：你会以为团队产出等于每个人产出的总和。
 
@@ -68,12 +84,13 @@ flowchart LR
 
 一群有效的工程师集合起来，并不自动形成一个有效的团队。有些有用的性质属于团队，而不属于任何一位个人成员。把最强的几个人拼在一起，如果共享语境、信任与协调没有长出来，团队能力也不会自动出现。
 
-```mermaid
-flowchart LR
-  cap["个人能力\n专长 · 判断 · 经验"] --> act["互动\n一起工作、沟通、评审"]
-  act --> emerge["共享语境\n信任\n协调"]
-  emerge --> team["团队能力\n真正的工程产出"]
-```
+<div className="seh-fig">
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/01-light.svg" alt="图1结构：个人能力经由互动，长出共享语境、信任与协调，才成为团队能力" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/01-dark.svg" alt="" />
+</span>
+<p className="seh-caption">图 1（按原书结构重绘）：个人能力只有通过建立共享语境、信任与协调的互动，才能成为团队能力。正是这些团队层面的性质，构成了一个团队的工程产出实际流经的通道。</p>
+</div>
 
 个人能力只有通过建立共享语境、信任与协调的互动，才能成为团队能力。正是这些团队层面的性质，构成了一个团队的工程产出实际流经的通道。它们由互动产生，又被工程工作所消耗。
 
@@ -85,22 +102,35 @@ flowchart LR
 
 这些性质由互动产生，又被工程工作所消耗。一个忽视它们的团队并不会一下子失去能力；它会在稍后才发现这种损失——表现为集成失败、重复工作，以及彼此悄悄矛盾的决策。就像账户被慢慢透支，爆雷总在后面。
 
-> Individual capability becomes team capability only through interactions that build shared context, trust, and coordination.
-
+<div className="seh-keyline">
 团队能力不是个人能力的加法。它是个人能力流经共享语境、信任与协调之后，剩下的那部分。
+<span className="seh-en">Individual capability becomes team capability only through interactions that build shared context, trust, and coordination.</span>
+</div>
 
 ## 为什么团队不能线性扩展
 
 增加一位工程师会增加能力，但也会创造潜在的互动。人数只涨到 3 倍，配对却涨到 10 倍以上。
 
-| 人数 | 可能的两人配对 |
-| --- | --- |
-| 3 | 3 |
-| 5 | 10 |
-| 8 | 28 |
-| 15 | 105 |
+<div className="seh-nums">
+  <div className="seh-num">
+    <div className="seh-big">5 人 → 10</div>
+    <div className="seh-cap">五位工程师，有十种可能的两人配对</div>
+  </div>
+  <div className="seh-num">
+    <div className="seh-big">15 人 → 105</div>
+    <div className="seh-cap">十五位工程师，则有一百零五种配对</div>
+  </div>
+</div>
 
-这并不意味着每位工程师都与其他每位工程师同等程度地沟通——在一个设计良好的组织中，他们本不应当如此。这种组合增长说明的是：**不受约束的互动会付出怎样的代价**（Brooks 1995）。人是线性加的，连线是组合式涨的。组织设计要做的，就是让大多数连线根本不需要存在。
+这并不意味着每位工程师都与其他每位工程师同等程度地沟通——在一个设计良好的组织中，他们本不应当如此。这种组合增长说明的是：<strong>不受约束的互动会付出怎样的代价</strong>（Brooks 1995）。
+
+<div className="seh-fig">
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/02-light.svg" alt="示意图：人数线性增加时，潜在配对连线呈组合式增长" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/02-dark.svg" alt="" />
+</span>
+<p className="seh-caption">人是线性加的，连线是组合式涨的。组织设计要做的，就是让大多数连线根本不需要存在。</p>
+</div>
 
 而且沟通只是协调成本的一个来源。更多的工程师还会带来更多的依赖、新人入职、各自独立变化的工作、集成，以及需要维护的共享语境。每多一个人，要维护的「兼容关系」都多出一片。
 
@@ -194,19 +224,20 @@ Git 是一种并发变更的协议。把它拆开看，每一步都是一次协�
 
 两位头衔相同的工程师，可能拥有非常不同的能力。一位可能理解一个子系统的历史，另一位可能理解一位客户的工作流，还有一位可能理解某一技术的失效模式。工程师在技术专长、判断、人际关系、兴趣与经验上各不相同。仅仅因为两人都占据组织结构图上的同一位置，就用一位工程师替换另一位，并不能保留所有这些性质。
 
-假设一位工程师比其他任何人都更了解一个关键的数据库子系统。把每一个数据库问题都分配给这位工程师，可能会使每一项任务所需的时间最小化。但久而久之，组织会越来越依赖一个人，其他工程师失去了发展这方面专长的机会，专家难以转去做其他工作，也可能厌倦被永久分配同一类问题。
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 数据库专家陷阱</div>
+<div className="seh-mtitle">每次都给最快的人，为什么反而越走越窄？</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/03-light.svg" alt="示意图：所有数据库问题都流向同一位专家，其他人始终没有入口" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/03-dark.svg" alt="" />
+</span>
+<p>假设一位工程师比其他任何人都更了解一个关键的数据库子系统。把每一个数据库问题都分配给这位工程师，可能会使每一项任务所需的时间最小化。但久而久之，组织会越来越依赖一个人，其他工程师失去了发展这方面专长的机会，专家难以转去做其他工作，也可能厌倦被永久分配同一类问题。</p>
+</div>
 
-```mermaid
-flowchart LR
-  q1[数据库问题 1] --> expert["专家\n最快，也最被困住"]
-  q2[数据库问题 2] --> expert
-  q3[数据库问题 3] --> expert
-  others[其他人] -.->|始终没有入口| expert
-```
-
-> A sequence of locally efficient assignments can therefore leave the organization less capable.
-
+<div className="seh-keyline">
 一连串局部高效的分配，最终可能使组织的能力下降。每一步单看都最优，连起来却把组织走窄了。
+<span className="seh-en">A sequence of locally efficient assignments can therefore leave the organization less capable.</span>
+</div>
 
 正因为人不是可替代的，获得额外的能力往往需要协调。第二位工程师可以学习这个数据库子系统，但这需要与专家共处时间、共同工作、评审、讲解，或许还需要暂时放慢执行速度。组织通过支付前面所说的那部分协调成本，获得了一种不那么集中的能力分布。**协调，常常是获得不可替代的能力所付出的代价。**
 
@@ -222,13 +253,15 @@ flowchart LR
 
 一项工程分配可以产生两种结果：对产品的结果，和对组织的结果。考虑把一项困难但不紧急的变更，分配给一位经验丰富的工程师独自做，或分配给一位经验较少的工程师与他一起做：前者可能更快；后者今天会消耗额外的能力，但经验较少的工程师可能学会这个子系统、练习做出相关决策，并在以后能够独立处理类似的工作。**第二种分配，既产生了软件变更，也产生了额外的工程能力。**
 
-可以用种地来打比方：分工像种地。只盯着这一季收多少、收得多快，年年竭泽而种，土会越来越薄；偶尔为养土慢一点，下一季才有得收。工程能力是一种具有不寻常性质的资源：使用它会消耗时间与注意力，但做工作也可以创造更多的它。因此，一项分配的成本，不应总是仅以生产其直接制品所需的努力来评估。
-
-```mermaid
-flowchart LR
-  work[一次分工] --> crop["产品结果\n本季收成"]
-  work --> soil["组织结果\n谁会什么、谁能接手"]
-```
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 种地</div>
+<div className="seh-mtitle">既要收这一季的庄稼，也要养下一季的土地</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/04-light.svg" alt="示意图：一块田同时产出本季收成与土壤肥力，决定下一季" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/04-dark.svg" alt="" />
+</span>
+<p>分工像种地。只盯着这一季收多少、收得多快，年年竭泽而种，土会越来越薄；偶尔为养土慢一点，下一季才有得收。工程能力是一种具有不寻常性质的资源：使用它会消耗时间与注意力，但做工作也可以创造更多的它。因此，一项分配的成本，不应总是仅以生产其直接制品所需的努力来评估。</p>
+</div>
 
 这也让导师制、挑战性任务、轮岗与专业化，从「本身就是好的实践」变回了「改变能力未来分布的替代机制」——每一种都有代价，要按场景选。
 
@@ -252,7 +285,15 @@ flowchart LR
 
 能力还必须从可持续性的角度来评估。一个组织之所以拥有一种能力，仅仅因为某一位特定的工程师仍然愿意并能够提供它，那么它就对这个人产生了依赖。这种依赖可能是完全合理的——不寻常的专长之所以有价值，正是因为它不寻常。但工程师的兴趣与境况会变化：他们寻求不同的工作与更大的责任、变得超负荷、转换角色、离开组织，最终退休。因此，一项重大的分配决策不仅要考虑所需的能力是否存在，还要考虑组织能否合理地预期，在能力仍然重要的期间内持续获得它。
 
-把这一节译成白话，就是一口井：能力不能只绑在一个人身上。天天打水却不养井，迟早会枯。一边用一边养，更多人能接手、想学的人有机会练，井才不会枯。
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 井水</div>
+<div className="seh-mtitle">天天打水却不养井，迟早会枯</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/05-light.svg" alt="示意图：一口井只被取水、无人补给，水位逐年下降" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/05-dark.svg" alt="" />
+</span>
+<p>能力不能只绑在一个人身上。天天打水却不养井，迟早会枯。一边用一边养，更多人能接手、想学的人有机会练，井才不会枯。</p>
+</div>
 
 工程师的兴趣是分配决策中的相关证据。如果重复的分配与一位工程师想要发展的方向相冲突，组织就不应当假设当前的分配可以无限期继续；也不应当把不满仅仅当作与工程无关的人事问题——如果这种分配既造成了留任风险，又造成了单人技术依赖，那么这两个问题有着同一个原因。要判断的是：继续这一分配的短期价值，是否值得它正在积累的能力风险。
 
@@ -262,7 +303,15 @@ flowchart LR
 
 人员流动、晋升、调动与退休，是工程组织的正常状态。因此，管理者应当了解：如果特定的人无法到岗，哪些重要的能力会消失。
 
-可以打个比方：家里那道只有奶奶会做的菜。重要的不是立刻逼她写菜谱，而是先看清「这道菜只在她一个人手里」，然后再决定怎么办。发现一种集中的能力，又会产生另一个决策：组织应当**保留它、分散它、把能外化的部分外化、在需要时重新获得它，还是有意接受它的丧失**？
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 奶奶的菜谱</div>
+<div className="seh-mtitle">只有一个人会的那道菜，先要知道「只有她会」</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/06-light.svg" alt="示意图：一道家族菜的做法只在奶奶脑中，家人面临记下来、教给别人或接受失传的选择" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/06-dark.svg" alt="" />
+</span>
+<p>家里那道只有奶奶会做的菜。重要的不是立刻逼她写菜谱，而是先看清「这道菜只在她一个人手里」，然后再决定怎么办。发现一种集中的能力，又会产生另一个决策：组织应当<strong>保留它、分散它、把能外化的部分外化、在需要时重新获得它，还是有意接受它的丧失</strong>？</p>
+</div>
 
 答案取决于：失去这种能力的后果、未来需求的可能性与紧迫性、重新创造它的成本，以及保存它的成本。导师制、重叠的归属、招聘、培训与显式表示，都是对这一决策的可能回应，而不是其本身就是目的。一些深层的默会专长可能需要人与人之间大量的重叠才能转移；另一些能力可能在以后重新获得更便宜；过时的能力则完全不值得投资。
 
@@ -274,13 +323,15 @@ flowchart LR
 
 这篇文章一直主张人不是可替代的，这一立场仍然成立。但生成式 AI 的可替代方式与人不同：模型能力可以越来越多地按需购买、在许多任务中复制，并被另一个足够有能力的模型取代。组织不必为每一份新的模型智能去招聘、指导、留任与培养。因此，生成式 AI 向工程组织引入了一种不寻常的东西：**一种相对商品化的智能形式，与仍然是个体的、积累的、难以替代的人类能力并存。**
 
-打个白话的比方：AI 像超市里能买到的瓶装水、或一开就有的自来水，随时可以多买；但决定喝什么水、什么时候喝、喝了谁负责，这些判断还得靠人。水源和管道还得自己养。
-
-```mermaid
-flowchart LR
-  buy["可买的智能\n按需购买 · 可复制 · 可替换"] --> pipe["管道\n语境、流程、协调"]
-  pipe --> source["必须自养的能力\n决定做什么 · 领域语境 · 权衡 · 担责"]
-```
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 水龙头与水源</div>
+<div className="seh-mtitle">瓶装水随时能买，但水源和管道还得自己养</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/07-light.svg" alt="示意图：可购买的模型能力像自来水，水源与管网对应必须自养的判断与语境" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/07-dark.svg" alt="" />
+</span>
+<p>AI 像超市里能买到的瓶装水，或一开就有的自来水，随时可以多买；但决定喝什么水、什么时候喝、喝了谁负责，这些判断还得靠人。水源和管道还得自己养。</p>
+</div>
 
 这种差异改变了分配模型。管理传统上分配的是获取成本高昂、异质的、且会被所分配的工作改变的能力；商品化的智能往往可以在需要时获得，并并行复制。随着这种能力变得廉价而丰富，它的互补品可能成为稀缺资源——**决定应当建造什么、提供组织与领域语境、识别有重大后果的权衡、评估证据、行使权力与承担责任**。因此管理问题从「我们应当把可用的智能分配到哪里？」转变为：**「我们应当购买哪种智能、必须发展哪种能力，以及哪种稀缺的互补品制约着两者能够完成的事情？」**
 
@@ -308,7 +359,17 @@ flowchart LR
 
 这些替代方案不能仅凭制品的成本来比较，因为它们使组织处于不同的状态。管理者必须决定：学习机会值多少钱、这项任务是否提供了恰当的学习、以及其风险是否允许以这种方式使用它。
 
-可以用学开车来打比方：学车不能一直坐副驾，得握着方向盘、有人帮看路。委托会产生非常不同的学习循环。一位工程师委托一项任务、接受所得制品、却置身于推理之外，可能从这项工作中获得的能力很少。而一位工程师如果形成假设、利用智能体实现或检验它、检查所得证据、诊断失败并修正方法，可能会经历比以往实现工作所允许的快得多的工程学习循环。**委托可以把工程师移出学习循环，也可以加速这一循环。**
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 学开车</div>
+<div className="seh-mtitle">握着方向盘学，还是坐副驾看？</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/08-light.svg" alt="示意图：学员握方向盘有人帮看路，与只坐副驾看别人开，对比学习效果" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/08-dark.svg" alt="" />
+</span>
+<p>学车不能一直坐副驾，得握着方向盘、有人帮看路。委托会产生非常不同的学习循环。</p>
+</div>
+
+一位工程师委托一项任务、接受所得制品、却置身于推理之外，可能从这项工作中获得的能力很少。而一位工程师如果形成假设、利用智能体实现或检验它、检查所得证据、诊断失败并修正方法，可能会经历比以往实现工作所允许的快得多的工程学习循环。**委托可以把工程师移出学习循环，也可以加速这一循环。**
 
 所以管理者评估自动化时，不仅要看它替代了哪些劳动，还要考虑它的使用创造了什么人类能力、或阻止组织创造什么人类能力。一项使今天成本最小化的分配，如果移除了明天稀缺能力得以发展的机制，就可能是糟糕的管理。一种更稳妥的做法——让新人先去理解业务细节、拆解问题、想清为什么，再让 AI 帮着实现和检查——正是「人还在学习循环里」的那一种。
 
@@ -320,7 +381,15 @@ flowchart LR
 
 相关的边界不是工程工作与管理工作之分，甚至不是机器工作与人类工作之分，而是：**哪些决策可以在什么条件下被委托，以及每项决策需要哪些能力与权力。**
 
-可以用船长与导航来打比方：导航能算出最好的路线，但决定改不改航、出了事谁负责，必须是人。导航算得出最佳航线，不等于它有权改航。
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 船长与导航</div>
+<div className="seh-mtitle">导航算得出最佳航线，不等于它有权改航</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/09-light.svg" alt="示意图：导航系统负责计算航线，船长负责决定是否改航并为后果负责" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/09-dark.svg" alt="" />
+</span>
+<p>导航能算出最好的路线，但决定改不改航、出了事谁负责，必须是人。导航算得出最佳航线，不等于它有权改航。</p>
+</div>
 
 把这些活动宣布为「本质上属于人类」是很诱人的，但我们并不知道这一点——AI 的改进可能改变哪些形式的判断可以被委托，正如它正在改变实现工作一样。因此持久的管理问题不是「哪些管理岗位会存活下来？」，而是：**「什么样有重大后果的智能仍然稀缺、谁或什么能够提供它，以及谁应当拥有据此行动的权力？」**
 
@@ -339,7 +408,15 @@ flowchart LR
 
 决策在于：在组织当前的义务与可预见的未来工作面前，直接结果与由此形成的能力分布，是否都可接受。
 
-可以用下棋来打比方：只看眼前这一步吃没吃子，会把后面的局下死。每一步既应付眼前，也决定棋盘后面的形状。
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 下棋</div>
+<div className="seh-mtitle">每一步既应付眼前，也决定棋盘后面的形状</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/10-light.svg" alt="示意图：棋盘上一步棋同时影响当前吃子与后续棋形" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/10-dark.svg" alt="" />
+</span>
+<p>只看眼前这一步吃没吃子，会把后面的局下死。每一步既应付眼前，也决定棋盘后面的形状。</p>
+</div>
 
 > 工程管理不仅要对组织生产什么负责，还要对组织成为什么样的工程能力负责。
 
@@ -355,13 +432,15 @@ flowchart LR
 
 > 放大器会放大一个设计良好的协调系统——或者压垮一个糟糕的系统。
 
-```mermaid
-flowchart TB
-  water["被 AI 放大的个人产出"] --> wide["协调跟得上\n能力走得更远，有些配合直接消失"]
-  water --> narrow["协调没改进\n瓶颈被推到外面，系统被压垮"]
-```
-
-可以用一条河来打比方：水量突然变大，河道决定它是走得更远还是决堤。重点不是减少所有互动，而是分清哪些互动该留、哪些该去。
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 河流</div>
+<div className="seh-mtitle">水量突然变大，河道决定它是走得更远还是决堤</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/11-light.svg" alt="示意图：同样的水量增幅，宽河道顺畅流过，窄河道溢出堤岸" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/11-dark.svg" alt="" />
+</span>
+<p>水量突然变大，河道决定它是走得更远还是决堤。重点不是减少所有互动，而是分清哪些互动该留、哪些该去。</p>
+</div>
 
 并非所有互动都是开销：团队也是学习系统与社会系统，人际互动传递默会知识、支持导师制、发展共同理解，并建立起关系，使未来的协调变得更容易。因此目标不是人际互动最少化，而是**消除那些目的仅仅是重建工作状态的互动，同时保留那些创造工程或组织价值的互动**。修河道，不是把河抽干。
 
@@ -373,7 +452,15 @@ flowchart TB
 
 大规模提取这些关系曾经需要大量人工分析或专门工具，这就是为什么大多数组织转而根据组织结构图来推理协调。语言模型使另一种方法变得可行：它们可以对沟通记录、问题、评审与变更进行分类与连接，重建协调模式供工程师检查。结果仍然是一个模型——语言模型可能误分类一次互动，记录下来的沟通也遗漏了走廊与私下谈话中发生的非正式协调。但它使「工作实际要求的协调」以组织结构图无法做到的方式变得可见，因为**结构图记录的是预期的结构，而记录显示的是工程师不得不做的事情**。
 
-换成白话就是：堵点在河道上，不在每个人舀水的桶数里。看哪里总被卡住、总在等少数人，而不是数提交次数和代码行数。
+<div className="seh-metaphor">
+<div className="seh-mlabel">一个比方 · 看河道</div>
+<div className="seh-mtitle">堵点在河道上，不在每个人舀水的桶数里</div>
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/seh-teamwork/12-light.svg" alt="示意图：观察河流应定位淤塞与瓶颈，而不是统计每人舀水次数" />
+  <img className="seh-on-dark" src="/images/posts/seh-teamwork/12-dark.svg" alt="" />
+</span>
+<p>看河道哪里堵了，而不是数每个人舀了多少桶水。看哪里总被卡住、总在等少数人，而不是数提交次数和代码行数。</p>
+</div>
 
 当度量涉及人时尤其需要谨慎：提交次数、代码行数、关闭的工单数、发送的消息数以及类似的活动度量，都是工程能力或贡献的糟糕替代品；一旦被当作目标，它们就会扭曲它们声称要度量的行为。人们关心的性质通常不是个人的活动，而是团队是否拥有并协调了做出与实现可靠工程决策所需的能力。
 

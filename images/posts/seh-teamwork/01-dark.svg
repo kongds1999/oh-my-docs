@@ -1,0 +1,17 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" role="img" aria-label="图1结构：个人能力经由互动，长出共享语境、信任与协调，才成为团队能力">
+          <rect x="20" y="70" width="150" height="70" rx="10" fill="#1b2836" stroke="#423e35"/>
+          <text x="95" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#ece7db">个人能力</text>
+          <text x="95" y="122" text-anchor="middle" font-size="12" fill="#a89f8d">专长 · 判断 · 经验</text>
+          <text x="215" y="100" text-anchor="middle" font-size="13" fill="#d9905f" font-weight="700">互动 →</text>
+          <text x="215" y="122" text-anchor="middle" font-size="11.5" fill="#a89f8d">一起工作、沟通、评审</text>
+          <rect x="275" y="30" width="170" height="150" rx="10" fill="#1e1c19" stroke="#d9905f" stroke-width="1.5"/>
+          <text x="360" y="56" text-anchor="middle" font-size="12" fill="#a89f8d">团队层面的性质</text>
+          <text x="360" y="84" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ece7db">共享语境</text>
+          <text x="360" y="110" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ece7db">信任</text>
+          <text x="360" y="136" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ece7db">协调</text>
+          <text x="360" y="162" text-anchor="middle" font-size="11.5" fill="#a89f8d">由互动产生，被工作消耗</text>
+          <text x="490" y="100" text-anchor="middle" font-size="13" fill="#d9905f" font-weight="700">→ 流经</text>
+          <rect x="540" y="70" width="160" height="70" rx="10" fill="#182a20" stroke="#423e35"/>
+          <text x="620" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#ece7db">团队能力</text>
+          <text x="620" y="122" text-anchor="middle" font-size="12" fill="#a89f8d">真正的工程产出</text>
+        </svg>

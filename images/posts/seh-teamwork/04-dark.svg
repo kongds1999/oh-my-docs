@@ -1,0 +1,7 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" role="img" aria-label="示意图：一块田同时产出本季收成与土壤肥力，决定下一季">
+          <rect x="40" y="85" width="640" height="28" rx="6" fill="#2e2817" stroke="#423e35"/>
+          <text x="360" y="104" text-anchor="middle" font-size="12.5" fill="#a89f8d">土壤 = 团队的能力分布（谁会什么、谁能接手）</text>
+          <path d="M120 85 V55 M120 55 l-10 12 M120 55 l10 12 M240 85 V48 M240 48 l-11 13 M240 48 l11 13 M360 85 V55 M360 55 l-10 12 M360 55 l10 12 M480 85 V48 M480 48 l-11 13 M480 48 l11 13 M600 85 V55 M600 55 l-10 12 M600 55 l10 12" stroke="#6fc491" stroke-width="2.5" fill="none"/>
+          <text x="180" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#ece7db">本季收成 = 产品结果</text>
+          <text x="540" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#ece7db">养土 = 组织结果</text>
+        </svg>
