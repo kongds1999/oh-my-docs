@@ -53,6 +53,7 @@
           {
             "group": "Articles",
             "pages": [
+              "posts/articles/learn-loop-engineering",
               "posts/articles/learn-harness-engineering",
               "posts/2026-11/pi-durable",
               "posts/2026-11/pi-durable-hello",
