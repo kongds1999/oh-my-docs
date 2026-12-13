@@ -19,7 +19,7 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Documentation",
+        "tab": "Documents",
         "pages": [
           {
             "group": "OpenAI Agents SDK",
@@ -48,7 +48,7 @@
         ]
       },
       {
-        "tab": "Blog",
+        "tab": "Blogs",
         "pages": [
           {
             "group": "Articles",

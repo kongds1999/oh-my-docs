@@ -17,7 +17,7 @@ function walk(value) {
   Object.values(value).forEach(walk);
 }
 walk(config.navigation);
-const expectedTabs = ['Documentation', 'Projects', 'Blog', 'Moments', 'About'];
+const expectedTabs = ['Documents', 'Projects', 'Blogs', 'Moments', 'About'];
 for (const tab of expectedTabs) {
   assert(config.navigation.tabs.some((entry) => entry.tab === tab), `Missing tab: ${tab}`);
 }
