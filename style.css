@@ -144,7 +144,7 @@ body:has(#enable-section-numbers) {
       flex: none;
     }
 
-    /* Tabs: Documentation is the leftmost item */
+    /* Tabs: Documents is the leftmost item */
     > div:not(.relative) {
       order: 1;
       /*

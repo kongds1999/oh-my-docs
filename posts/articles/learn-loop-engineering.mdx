@@ -1,0 +1,501 @@
+---
+title: "从一句句喂 prompt，到设计会自己跑的循环"
+sidebarTitle: "learn loop engineering"
+description: "循环工程把负责 prompt agent 的人换成一套系统：四层栈、五个动作、六个零件、生成器与评判器、真实循环、四笔代价，以及第一个 loop。"
+date: 2026-12-13
+---
+
+<Note>
+循环工程，就是把「那个负责 prompt agent 的人」换成一套系统。你设计的对象，从 agent 的一次行为，变成驱动 agent 反复开工的整个系统。
+</Note>
+
+## 它是什么
+
+过去两年冒出一串「XX Engineering」。前面几个词都还假设你坐在键盘前，一句句指挥 agent。循环工程把这个假设拿掉：你退到循环外面，负责造那个循环。
+
+Addy Osmani 给的定义很短：
+
+> Loop engineering is replacing yourself as the person who prompts the agent. You design the system that does it instead.
+
+重心在「替换你自己」。你写的东西，从给 agent 的一段话，变成一个会自动给 agent 发话的系统。以前你是发动机，现在你是设计发动机的人。
+
+2026 年 6 月那一周，三个人几乎同时指向同一件事：
+
+- Peter Steinberger（OpenClaw 作者）说：你不该再去 prompt 编程 agent，你该去设计那些会 prompt 你 agent 的循环。
+- Boris Cherny（Claude Code 负责人）说：他不再 prompt Claude，而是让循环去 prompt Claude、去琢磨下一步。他的工作是写循环。
+- Addy Osmani 在 6 月 7 日把这件事写成文章，标题就叫 Loop Engineering，并把它放在 harness 的上一层。
+
+三句话指向同一个动作：设计的对象从一次 agent 行为，变成驱动 agent 的系统。旧世界里，你是循环里的人肉时钟，每一拍都得你来敲。新世界里，系统自己按拍子跑：到点醒来，分出小帮手，把这一轮的结果喂给下一轮。
+
+你的价值随之移动。以前靠「会指挥」，现在指挥这件事可以由你写下的循环接管。剩下更难的部分，是造循环，并给循环装一个能说「不」的检查。
+
+## 四层栈：Prompt、Context、Harness、Loop
+
+这串词是叠起来的，每层管一件更大的事。
+
+| 层 | 管什么 | 核心问题 |
+| --- | --- | --- |
+| Prompt engineering | 写好一次的提示词 | 我该告诉模型什么 |
+| Context engineering | 这一刻窗口里放什么 | 检索什么、摘要什么、清掉什么 |
+| Harness engineering | 单次运行的武装 | 给哪些工具、允许哪些动作、什么算完成 |
+| Loop engineering | 在 harness 之上调度 | 怎么让它自己一遍遍跑起来 |
+
+**Prompt** 的边界是这一次递给模型的那段文字。它假设你每次都在场。一个 prompt 解决一件事，下一件还得你再写。
+
+**Context** 管的是模型当下能看到的整个视野：检索什么、长文摘成什么样、哪些过时信息要清出去。窗口有限，塞进噪音会让再好的提示词也失效。
+
+**Harness** 管 agent 跑一次时身上的装备：工具、允许的动作、何时加载上下文、失败怎么收场、什么状态算完成。它把单次运行武装好，跑完就停，等你再敲下一拍。
+
+**Loop** 把「等你敲」也自动化。Addy 用三个动词描述这一层多出来的东西：
+
+1. **在定时器上跑。** 到点自己醒、自己开工。
+2. **孵化小帮手。** 一个 loop 会分出子 agent 做并行的活，例如一个起草修改，另一个专门审查。harness 关心单个 agent 怎么武装，loop 关心一群 agent 怎么协作、谁监督谁。
+3. **自我喂食。** 这一轮的结果成为下一轮的输入。昨天发现的问题写进文件，今天醒来先读这个文件再接着干。有了跨越单次对话的记忆，它才是循环。
+
+自动化才让一个 loop 成为真正的 loop。少了「自己醒、自己接力」，剩下的只是把 harness 手动按了很多遍。
+
+分层有用，因为每一层的失败方式不同，能拦住它的检查也要装在不同位置。prompt 错了，你当场看见。context 装错了，模型答偏，也容易察觉。到了 loop 这一层，它可能在你离开时自己跑、自己改你还没看过的代码、自己把错误喂给下一轮，问题会攒得更久。所以循环工程真正难的地方，是往循环里放一个能拦住它的东西。
+
+记住这张栈就够了：prompt 管一句话，context 管一窗户，harness 管一次跑，loop 管让它自己跑下去。
+
+```mermaid
+flowchart TB
+  loop["Loop：自己一遍遍跑"]
+  harness["Harness：武装一次运行"]
+  context["Context：窗口里放什么"]
+  prompt["Prompt：告诉模型什么"]
+  loop --> harness --> context --> prompt
+```
+
+## 一个循环的五个动作
+
+循环每转一圈，都在干一件具体的活：发现值得做的事，交给 agent，验证结果，把状态存下来，再决定下一步。五个动作是发现、交付、验证、持久化、调度。少一个，循环就转不起来，或者转起来也是空转。
+
+可以用 Addy 的早晨 triage loop 把这一圈串起来。早上一个 automation 自动跑起来。一个 triage skill 去读昨天 CI 失败的测试、还开着的 issue、最近的 commit，把分诊结果写进 markdown 或 Linear 看板。每个值得动手的发现，开一个隔离的 worktree。一个子 agent 起草修复，第二个子 agent 对照项目的 skill 和测试做审查。connector 自动开 PR、更新 ticket。处理不了的进收件箱等人。状态文件留着，第二天接着这里跑。
+
+能自动的全自动，处理不了的停下来等人。
+
+### 发现
+
+第一件事是搞清楚这一圈该干什么。在这个例子里，发现由 triage skill 完成，它读 CI 失败、open issues、最近 commits。关键是让 agent 自己去找活。
+
+automation 里调用的是 skill，触发的是一个有名字的 skill，逻辑变了就改 skill。发现这一步决定整个 loop 的质量上限：找出来的活如果没有价值，后面四个动作做得再完整，也是在认真地做无用功。这一步还要判断什么值得做、什么可以放着，这是最难固化进 skill 的部分。
+
+### 交付
+
+发现了活，要把它从调度系统交到干活的 agent 手里。每个值得做的发现单独开一个隔离的 worktree，让多个 agent 在各自的工作目录里改代码。两个 agent 同时改同一个文件，和两个工程师往同几行代码上提交，是同一种麻烦。
+
+交付时先把任务切成隔离的小任务，再分头交出去。一个发现对应一个 worktree，对应一份明确的改动，边界清楚，出了问题也好定位。起草修复的那一版好不好，由后面的验证来判定。
+
+### 验证
+
+这是整个 loop 里最容易被省掉、也最不能省的一步。第一个子 agent 起草修复之后，第二个子 agent 来审查。第二个 agent 对照的是项目的 skill 和测试，指令和第一个不同，有时连模型都换一个。
+
+写代码的 agent 给自己的作业打分时偏宽松。换一个指令不同的 agent 专门挑刺，才能抓住第一个 agent 自我说服后放过去的问题。一个 loop 难的地方，是往里面塞一个能说「不」的东西。验证这一步就是那个东西，它决定 loop 是在干活，还是在反复自我确认。
+
+### 持久化
+
+验证通过后，结果要落到能活过这次对话的地方。改动通过 connector 开 PR、更新 ticket，进入代码仓库和工单系统。处理不了的发现进入 triage 收件箱，等人工处理。还有一个贯穿始终的状态文件，记着转到哪了。
+
+loop 的记忆不能只活在当前上下文窗口里。上下文一清空，agent 就忘了；写进 markdown 或看板的东西还在。agent 会忘，仓库不会。没有持久化，每一圈都像第一次睁眼。有了它，今天没干完的，明天能接着干。
+
+### 调度
+
+前四个动作合起来是转一圈。让它成为循环的，是第五个动作：调度。triage loop 早上自动跑。状态文件让今天没处理完的发现留到明天，明天那一圈从这里继续。
+
+> Automations are what make a loop an actual loop and not just one run you did once.
+
+没有调度，前面四个动作只是一次性的手工活。加上调度，它才在定时器上继续转。
+
+| 动作 | 干什么 | 在 triage loop 里 |
+| --- | --- | --- |
+| 发现 | 自己找出这圈该做的事 | skill 读 CI 失败、issue、commit |
+| 交付 | 把任务隔离着交给 agent | 每个发现开一个 worktree |
+| 验证 | 换一个 agent 做检查 | 第二个子 agent 对照测试审查 |
+| 持久化 | 把状态写到对话之外 | 开 PR、收件箱、状态文件 |
+| 调度 | 让它一圈圈自动转 | 早上 automation 自动跑 |
+
+```mermaid
+flowchart TB
+  discover[发现] --> handoff[交付]
+  handoff --> verify[验证]
+  verify --> persist[持久化]
+  persist --> schedule[调度]
+  schedule --> discover
+```
+
+动作描述转一圈发生了什么，零件描述搭一个能转的 loop 需要哪些材料。发现靠 skill，交付靠 worktree，验证靠子 agent，持久化靠 memory，调度靠 automation。
+
+## 六个零件
+
+Addy 把搭一个 loop 需要的东西归成六样。少哪一样，loop 都会在某个地方缺一块。
+
+### Automations
+
+Automation 挂在时间表或触发器上，到点自动发现、自动分诊。它排在前面，因为没有调度，手里那套东西只是一次运行。
+
+automation 里该触发的是一个 skill。把一大段 prompt 贴进定时任务，之后很少有人再去更新；触发一个有名字的 skill，逻辑变了改 skill 就行。
+
+调度有的跑在自己机器上，机器要开着；有的跑在云端，机器关了也继续。automation 是 loop 的发动机。
+
+### Worktrees
+
+Worktree 是 git 自带的机制，在同一个仓库里开出多个互相独立的工作目录。每个 agent 在自己的 worktree 里改代码。
+
+> Two agents writing the same file is the exact same headache as two engineers committing to the same lines.
+
+一个 loop 同时只跑一个 agent 时，worktree 可有可无。一旦早上同时修几个 bug，几个 agent 各改各的，隔离能让并行保持干净。冲突在发生之前就被避开。
+
+### Skills
+
+Skill 把项目知识固化成 `SKILL.md`，让 agent 每次都能直接取用。不固化的话，每次运行都要重新交代这个项目是怎么回事、规矩是什么、坑在哪。这种反复交代的成本，Addy 称为意图债（intent debt）。
+
+skill 用来还这笔债。把一次想清楚的东西写下来，之后每圈都省掉重新推导。发现这一步用 triage skill，是因为 skill 能复用、能维护。
+
+### Plugins 与 Connectors
+
+Connector 让 loop 接到外部世界：issue tracker、数据库、staging 环境的 API、Slack。技术底座是 MCP。
+
+> A loop that can only see the filesystem is a tiny loop.
+
+只能看见文件系统的 loop，能干的事很少。它要能读工单、查数据库、开 PR、发通知，才算在替你跑活。MCP 跨工具兼容，一边写好的 connector，搬到另一边常常能直接用。
+
+connector 决定 loop 的视野半径。只接文件系统，它能看的就是几个目录。接上 issue tracker，它知道还有哪些活没干；接上数据库，它能查真实数据；接上 Slack，它能把结果告诉你。每多接一个外部系统，loop 能自主完成的链条就长一截。
+
+### Sub-agents
+
+子 agent 的关键用法，是把写东西的和评判东西的拆成两个。一个负责生成，另一个指令不同、有时模型也不同的 agent 负责挑刺。同一个 agent 既生成又评判，评判会偏心。
+
+> The model that wrote the code is way too nice grading its own homework. A second agent with different instructions and sometimes a different model catches the stuff the first one talked itself into.
+
+把一个独立的评判者调得足够挑剔，比让生成者对自己的作品严格，更容易做到。所以 loop 里宁可多养一个 agent，也不让一个 agent 自审自查。
+
+### Memory
+
+Addy 把第六个零件叫 Memory。它是 loop 活在单次对话之外的记忆，一份 markdown 文件，或者一块 Linear 看板。
+
+> The agent forgets, the repo doesn't. The memory has to be on disk and not in the context.
+
+memory 和上下文要分开。上下文是 agent 这一轮能看到的东西，窗口刷新后会被冲掉。memory 写在磁盘上，跨轮、跨天都还在。一个 loop 想长期跑，靠的是把该记的东西沉到磁盘上，需要时再读回来。
+
+| 零件 | 是什么 | 对应动作 |
+| --- | --- | --- |
+| Automations | 挂在时间表或触发器上自动跑 | 调度 |
+| Worktrees | 隔离并行 agent 的工作目录 | 交付 |
+| Skills | 固化项目知识，偿还意图债 | 发现 |
+| Connectors | 用 MCP 接外部系统 | 持久化、发现 |
+| Sub-agents | 生成者与评判者分开 | 验证 |
+| Memory | 磁盘上的持久状态 | 持久化 |
+
+Automation 让它动，worktree 让并行的改动分开，skill 让它复用已经想清楚的知识，connector 让它看得见外面，子 agent 让它能被独立检查，memory 让它记得住。搭起来只是开始。同一套零件，两个人搭出来，结果可能完全相反。
+
+## 生成器与评判器
+
+一个 loop 最难的地方，是放一个能说「不行」的东西进去。写代码的那个 agent，恰恰最不容易说「不行」。
+
+Anthropic 的工程师 Prithvi Rajasekaran 在做长时间运行的应用时观察到：
+
+> when asked to evaluate work they've produced, agents tend to respond by confidently praising the work—even when, to a human observer, the quality is obviously mediocre.
+
+写代码的那个上下文里，已经塞满了「为什么这么写」的理由。它看自己的代码时，看到的是一路推导过来的自我说服。自己写的文章回头读，越读越顺，也是同一类现象：读的时候对照的是脑子里那个版本。
+
+放到 loop 里，这个毛病会被放大。loop 的价值在于能无人值守地跑很多轮。如果每轮「这一版行不行」都由刚写完的 agent 自己拍板，它每一轮都在给自己通过。跑得越久，自我确认攒得越多，离真实质量越远。没有真正检查的 loop，是 agent 在重复地跟自己达成共识。
+
+Rajasekaran 试过让生成代码的 agent 对自己更挑剔，效果有限。
+
+> tuning a standalone evaluator to be skeptical turns out to be far more tractable than making a generator critical of its own work.
+
+区别在结构。靠一句「请严格一点」，很难让作者跳出自己的视角。换一个 agent，给它完全不同的指令，让它从零开始看这段代码，它没有参与写作，也就没有那套自我说服。自我批判难，是因为批判的对象和批判者共用一个上下文；换 agent 容易，是因为结构上造出了一个外人。
+
+他借鉴的是 GAN：一个网络负责造，一个网络负责挑刺。搬到 agent 上，就是一个 generator 写，一个 evaluator 审，把「写」和「判断写得好不好」分开。
+
+### 评判器要动手验证
+
+只换一个 agent 还不够。如果 evaluator 只把代码读一遍，它判断的是代码看起来对不对，还没判断跑起来对不对。
+
+Rajasekaran 在前端任务里让 evaluator 接上 Playwright MCP，自己打开页面、点按钮、截图、查 DOM，像真人 QA 那样去用。判断依据从「这段 JSX 看起来没问题」，变成「点了登录按钮，页面跳转了，截图在这里」。会动手的评判器看的是行为。
+
+Addy 提到换 agent 时，有时也换模型。同一个模型即使换了指令，思维盲区往往还在。换一个底座，它习惯性绕过去的坑也可能换一批。评判这件事，差异越大越有用。
+
+社区里常见的写法，是让评判器默认这段代码有问题，直到被证明能跑。这句不是 Anthropic 的官方说法，方向是对的：评判器的默认态度是怀疑。生成器已经足够信任自己，评判器再宽松，loop 就又回到自我确认。
+
+### `/goal` 把评判放在停止条件上
+
+Claude Code 里有一个命令把这个结构做成了产品能力，叫 `/goal`。用法是给 agent 一个条件，让它一直跑到条件满足为止。例如：
+
+```text
+/goal all tests in test/auth pass and the lint step is clean
+```
+
+关键是谁来判定满足了没有。官方说明是：每跑完一轮，一个又小又快的模型检查条件是否成立。不成立，就再跑一轮，而不是把控制权交还给你。是否完成，由一个新的模型判定，干活的那个模型不负责给自己放行。
+
+这是 maker-checker（生产者与检查者）原则用在停止条件上。干活的 agent 是 maker，那个新模型是 checker。它没参与这一轮的工作，没有自我说服的包袱，只能去看测试结果。底层是一个基于 prompt 的 Stop hook，每轮拦一下，判定不通过就不放行。
+
+银行里转一笔大额，录入的人和复核的人必须是两个人，原因相同：经手的人会信任自己的操作，复核才有意义。`/goal` 把这条规矩放进 agent 的循环。每一轮的「我做完了」，都要过一道由别人做的检查。
+
+| 谁在判定完成 | 由谁判定 | 特点 |
+| --- | --- | --- |
+| agent 自评 | 干活的那个 agent | 带着自我说服，倾向于给自己通过 |
+| `/goal` | 每轮换一个新的小模型 | 没有这轮的包袱，只能看客观条件 |
+
+`/goal` 是 Claude Code 的命令。`/loop` 是按时间间隔定时重跑，属于调度，和「跑到条件满足为止」是两件事。Codex 也有同样叫 `/goal` 的能力：跨轮工作，直到可验证的停止条件成立，并带有暂停、恢复和清除。命令是否可用，以各产品当时的官方文档为准。
+
+一个 loop 能产出什么，取决于 generator；它不会产出什么，取决于 evaluator。没有后者，loop 跑得越久，没人喊停的产出就越多。
+
+结构上分开生成和评判，把评判器调成怀疑的一方，让它动手验证，再把判定权交给一个没参与干活的新模型。这四步，就是让 loop 具备说「不」的能力。
+
+## 三个真实的 Loop
+
+前面讲的是应该怎么搭。这一节看已经在跑的做法。规模差得很远，骨架相同：有一个触发器替你按下开始，有一套约束避免它跑飞，最后留一个人工检查口。「在睡觉时跑」靠的是这副骨架，模型强弱只是其中一部分。
+
+### Addy 的早晨 triage
+
+这是每天早上自动发生的流程，前面已经按五个动作拆过。这里补一个细节：automation 调用的是一个 skill。
+
+> you fire $skill-name instead of pasting a giant wall of instructions into a schedule that nobody will ever update.
+
+这是个人能跑起来的 loop：一个人，一台机器，每天早上先把待处理的事项过一遍。
+
+### Stripe 的 Minions
+
+把 loop 推到企业规模，可以看 Stripe 的 Minions。Stripe 工程师 Steve Kaliski 在播客《How I AI》里讲过：每周合并 1300 多个 PR，这些改动由系统产出。
+
+触发方式很轻。在 Slack 里 @ 一下 Minion bot，或者给某条消息加一个 emoji 反应，发出去之后就可以离开。
+
+真正让它稳定的，是模型开始思考之前的那一段。一个确定性的 orchestrator 先把上下文备齐：扫消息里的链接、拉 Jira、找文档、用 Sourcegraph 加 MCP 把相关代码搜出来。等 agent 上场，材料已经摆好。
+
+让模型自己去找上下文，是最不可控的环节。它可能搜错、漏掉，也可能为了凑答案补出不存在的内容。Stripe 的做法是把「找资料」这种能写成规则的活交给确定性代码。模型负责在材料齐全的前提下写代码。能用确定性逻辑解决的步骤，交给确定性逻辑。这条线划在哪里，直接决定这个 loop 靠不靠谱。
+
+Minions 建在开源工具 Goose 的一个 fork 上。可靠性来自约束的质量，模型大小排在后面。
+
+架构是六层，确定性的 gate 和模型的生成步骤交替咬合。agent 写完代码，一段硬编码的 pipeline 跑 linter，agent 跳不过去；agent 去修 lint；修完后，硬编码的步骤执行 git commit。沙箱用 Devbox，跑在 EC2 上，按用完即弃的方式管理。每个 agent 的工作环境都可以随时换掉。坏了就起一个新的。这样大量 agent 同时跑时，不会有某个环境因为「正在用」而不能替换。约束的质量，体现在这些工程决定里。
+
+| 环节 | 谁来做 |
+| --- | --- |
+| 触发 | 人，通过 Slack @ 或 emoji |
+| 备上下文 | 确定性 orchestrator |
+| 写代码 | 模型 agent |
+| 跑 linter 与 commit | 硬编码 pipeline，agent 跳不过 |
+| review 这些 PR | 人 |
+
+人仍在流程里，工作从「写」移到了「审」。loop 产出的、你没有亲手写的代码越多，能说「不」的那一环越关键。Stripe 把一部分拦截交给硬编码 gate，另一部分留给人。
+
+### 调度跑在哪里
+
+本地的 `/loop` 和桌面定时任务都要求机器开着。机器一关，loop 就停。要在关机后继续跑，用 Cloud Routines，或者 GitHub Actions 的 schedule 触发。
+
+| | Cloud Routines | Desktop 定时任务 | `/loop` |
+| --- | --- | --- | --- |
+| 跑在哪 | 云端 | 你的机器 | 你的机器 |
+| 需要开机 | 否 | 是 | 是 |
+| 需要开着会话 | 否 | 否 | 是 |
+| 最小间隔 | 1 小时 | 1 分钟 | 1 分钟 |
+| 能看本地文件 | 否，每次是干净的 clone | 能 | 能 |
+
+要频繁、要看本地文件，用本地 `/loop`，代价是机器得开着。要关机也跑、并且不依赖本地状态，放到云端，代价是最小间隔一小时、每次都是干净的 clone。选哪种，取决于这个 loop 是否必须看见本机状态。
+
+两个场景可以对照。每分钟盯一下本地正在跑的开发服务器，只能用本地 `/loop`，云端看不到那台机器里的进程，间隔也到不了一分钟。每天凌晨扫一遍仓库的 open issue、该提 PR 就提 PR，这种活不该绑在笔记本上。笔记本会合盖、会断电、会被带出门。这时 GitHub Actions 的 schedule 或 Cloud Routines 跑在一直在线的机器上。
+
+本地 `/loop` 适合人还在场时，让它多跑几轮。云端调度适合人不在场时继续跑。两件事要分开选。
+
+`/loop` 用的是标准 cron 表达式，五个字段，最小粒度一分钟。设置 `CLAUDE_CODE_DISABLE_CRON=1` 可以关掉。这层调度本来就是运维里的常规做法，循环工程是把 agent 挂上去。
+
+Codex 的入口是 Automations：可以设 daily、weekly，也可以用 cron 自定义。它跑在专用的 background worktree 里，结果汇进 Triage 收件箱，等人回来看。本地 automation 同样要开机。到 2026 年 6 月，Codex 自己的云端 Jobs 还在规划中。
+
+这三个例子连成一条线：个人能搭，企业能规模化，调度有本地和云端可选。循环工程已经出现在个人机器和公司的 CI 里。
+
+有些流传很广的数字适合谨慎对待，例如「Anthropic 约九成 Claude Code 由它自己写」「Nubank 迁移百万行 ETL 提效 12 倍」。这些多是二手综述，当作参照即可。上面三个案例的细节都能追到一手出处。
+
+## 四笔代价
+
+循环替你干活，同时也在替你欠账。一个能自己跑的循环，也是一个能自己犯错的循环。
+
+> A loop running unattended is also a loop making mistakes unattended.
+
+### 验证债
+
+自动开 PR、自动改代码、自动合并，每一步都省下时间。省下来的时间会变成一堆还没人验证过的产出。
+
+这笔债不会立刻出现。循环改了二十个文件，测试全绿，PR 全开，看起来很完整。问题藏在测试没覆盖到的地方，藏在「能跑」和「对」之间。它们会攒到某次上线时一起出现。省下的时间，有一部分只是把还债的日子往后推。
+
+原因很具体：加一个 agent 很容易，加一个能拦住 agent 的东西很难。
+
+> The hard part of a loop is not the loop. It is putting something inside it that can say no.
+
+防法是给循环装一个独立的评判者，并且和干活的那个分开。第二个 agent、不同的指令、最好换个模型，专门挑刺。让写代码的 agent 自己打分，等于让它给自己通过。验证债就是这一层没装好时的账单。
+
+### 理解腐烂
+
+循环每天写出你没有亲手写的代码。代码能跑、测试能过、PR 能合，表面上一切正常。同时有一样东西在变：你对这个项目的理解。
+
+> The faster the loop ships code you did not write, the bigger the gap between what exists and what you actually get.
+
+理解会不会腐烂，取决于你允不允许它腐烂。读代码比写代码更需要主动去做，而循环把写的部分包了。你不再被迫一行行读过去，就容易不读。代码库在长大，脑子里的地图却停在更早的时候。等出事那天打开文件，会像在看别人的项目。
+
+这个差距平时不报警。项目跑得正常，你也觉得自己懂这套东西。直到某个 bug 落在一个从没读过的角落，循环修不动，需要你亲自处理，才会发现理解已经落后。
+
+防法是定期读循环的产出，并且不只看「测试过了」就合并。挑几个改动，自己讲一遍它做了什么、为什么这么改。讲不出来，就是地图该更新了。
+
+### 认知投降
+
+第三笔是前两笔在态度上的版本。
+
+> When the loop runs itself its very tempting to stop having an opinion and just take whatever it gives back.
+
+验证债和理解腐烂还可以看成时间不够。认知投降是判断被交出去了。循环越稳定，越容易把判断整段外包。每个 PR 都自己想一遍对不对，比直接合并更费力。越相信就越少看，越少看就越难判断。这会自我加速。
+
+底线是：循环可以替你执行，拿主意这件事要留在自己手里。它递回来的东西，你至少要有能力说出哪里不对。判断不必每次都改结果，能力要还在。
+
+### token 失控
+
+前三笔是隐性的债，这一笔直接出现在账单上。自主跑的循环消耗多少，很难提前算准。
+
+> You absolutely have to be careful about token costs.
+
+用量会剧烈波动，也取决于你能承受的额度。同一个循环，额度充足时跑得起，额度紧时可能一夜之间把预算用完。
+
+循环会自己孵化小帮手、自己重试、自己在定时器上一遍遍跑。写下的是逻辑，跑出来的是次数，次数乘以单价才是费用。一个 bug 让它空转一整晚，醒来看到的会是一张意外的账单。
+
+防法是上线前给循环设硬上限：单次预算、每日预算、最大重试次数，到顶就停。这些数字用来让一个空转的 bug 无法把整夜的额度烧光。先用一个数字把天花板钉死。
+
+| 代价 | 症状 | 防法 |
+| --- | --- | --- |
+| 验证债 | 产出堆着没人验，错误安静积累 | 装一个和干活者分开的评判者 |
+| 理解腐烂 | 代码在长，脑子里的地图停住 | 定期读产出，讲不出来就更新理解 |
+| 认知投降 | 循环给什么就收什么，判断被放下 | 执行可以外包，拿主意留在自己手里 |
+| token 失控 | 用量剧烈波动，账单不可预测 | 上线前钉死预算和重试上限 |
+
+这四笔账都不会在循环跑的当下报警。循环工程让一个人能干更多活，风险也在同一处：团队会互相 review、互相提醒，一个人加一堆循环，很容易只剩下循环自己的回声。省下来的时间，要留一部分用来守住这四道关。
+
+## 当工程师，留下判断
+
+同一个循环，两个人造，结果可以完全相反。区别在造它的人。
+
+> Two people can build the same loop and get opposite outcomes.
+
+一个人用循环，是为了在自己已经吃透的事情上跑得更快。代码他读得懂，方向他拿得准，循环只是替他把手动的活包了。循环扩大的，是他本来就有的判断。
+
+另一个人用同样的循环，是为了少去理解。看不懂时交给循环去写，判断不了时交给循环去合。他用循环把理解这件事绕过去。
+
+两个人，同样的工具，一个在加速理解，一个在逃避理解。过一段时间再看，一个人变得更强，另一个人变成一台自己也不知道在跑什么的系统的看门人。
+
+循环会把你带进去的东西放大。带进去的是理解，它放大理解；带进去的是回避理解，它放大回避。循环本身不偏向任何一边，它乘的是使用者已有的判断。
+
+循环让生成变得很便宜。代码、方案、PR、修复，都能批量造出来。当一样东西可以被大量生成，它就不再稀缺。
+
+还稀缺的是判断力：知道哪个方案是对的、哪一行该拦下来、哪个产出虽然能跑但根上错了。这件事循环替不了你。
+
+循环能生成很多选项，也可以替你选，但它选的依据是看起来合理，和真正正确之间还有距离。这两者的差距，正是工程师要守住的部分。
+
+循环工程把许多不需要判断的活拿走，剩下的工作更集中在判断上。判断做得好，循环放大这个判断；判断失误，循环会把这个错误批量执行很多遍。它不会停下来问这是否真的对。过程变快之后，就不能再指望「过程慢」来兜底。
+
+循环会忠实执行你给的逻辑。它不知道你当初为什么造它，不知道你真正想要什么，也不知道哪些地方你其实想自己把关。它看见的是写下来的规则。
+
+循环的边界在哪、哪里该留人工卡点、哪里该让它自己跑，这些决定要事先想清楚，再一条条写进去。漏掉的部分，循环不会替你补，它会照着已写下的规则跑，连同没写进去的缺口一起跑。
+
+如果目标是尽快把自己从流程里拿掉，检查就容易被省掉，因为检查会让流程变慢。如果目标是继续当工程师，就会主动留几道能说不的关口，即使这意味着慢一点。
+
+这两种做法写出来的循环，代码可能大部分相同，差的就是那一两个卡点。那一两个卡点，决定之后你还能不能走进去看里面在发生什么。留了入口，随时能进去检查。入口被焊死，等到必须进去的那天，会发现自己已经接不上里面的状态。
+
+> Build the loop. But build it like someone who intends to stay the engineer, not just the person who presses go.
+
+两种人都坐在循环外面，都让 agent 替自己干活。区别在对自己的定位。一种人把自己定位成工程师，循环是延伸出去的手，他始终知道手在做什么。另一种人把自己定位成按下启动的人，等结果，结果好坏也说不清。
+
+这个选择在造循环那天做一次还不够，之后每天都在重做。多读一个 PR，多问一句这是否真的对，判断就还在。图省事直接合并，判断就少用一次。它是需要持续维持的身份。
+
+决定结局的，是按下启动之后，你是否还按工程师的方式对自己负责。
+
+## 搭第一个 Loop
+
+第一个 loop 应该小到几乎不像一个系统，就是一个会定时帮你看一眼的小东西。Stripe 那种每周上千个 PR 的流水线是更后面的规模，适合当作参照，不适合当作起点。
+
+可以从 Claude Code 的 `/loop` 开始。它在 Claude Code v2.1.72 之后可用，作用是按时间间隔把同一件事重跑一遍。
+
+### 先跑起来
+
+三种形态，按需要挑：
+
+```text
+/loop 5m check the deploy
+/loop check the deploy
+/loop
+```
+
+- 第一种固定 5 分钟一次。
+- 第二种由 Claude 自己决定节奏，间隔在 1 分钟到 1 小时之间。
+- 第三种裸跑，执行内置的维护任务，或你写在 `.claude/loop.md` 里的内容。
+
+时间单位是 s、m、h、d，cron 间隔最小 1 分钟。它是 session-scoped 的，recurring 任务 7 天后过期。它跑在本机，机器关了就停。要在关机后继续跑，换成 Cloud Routines 或 GitHub Actions。
+
+### 让它做分诊
+
+只重跑一句话，还算不上 loop。要让它读东西、做判断。最朴素的起点是一个 triage 任务。
+
+给它一个任务，让它每天早上去看三样东西：昨天的 CI 有没有失败、有哪些新开的 issue、最近的 commit 改了什么。看完后，挑出值得处理的，列个清单。
+
+到这一步，已经有了 loop 最核心的两个零件：一个定时触发的发现机制，加一个会替你过一遍信息的分诊步骤。定时加上自动发现，才算 loop 入门。
+
+### 加上状态文件
+
+分诊跑完，结果要存下来。开一个 markdown 文件，把每次的发现、处理到哪一步都写进去。
+
+这个文件就是 loop 的记忆。有了它，今天没处理完的事，明天这个 loop 醒来还能接着干。也可以换成 Linear 看板或 issue 列表，原则相同：状态要活在单次对话之外。
+
+### 加上 evaluator
+
+这一步最关键，也最容易被跳过。循环里要有一个能说「不」的检查，否则它会反复自我确认。
+
+Claude Code 里现成的工具是 `/goal`，v2.1.139 之后可用。它跑到某个条件满足为止，判断条件是否成立的，是另一个模型。
+
+```text
+/goal all tests in test/auth pass and the lint step is clean
+```
+
+完成条件要写成能被客观核对的样子，例如测试通过、lint 干净。由没参与这一轮工作的模型来判定，才能抓住生成者说服自己后放过去的地方。
+
+### 加上 worktree
+
+前面几步搭完，已经有一个能自己跑的单线 loop。要让它同时做几件事，用 git worktree。Claude Code 用 `--worktree` 或 `-w`，给每个后台 agent 开一个独立 worktree。
+
+隔离开之后，并行的 agent 才能各改各的，避免写到同一个文件。
+
+### 工具对照（2026 年 6 月）
+
+命令会随版本变化，落地时以各产品官方文档为准。`/loop`、`/goal` 按 Claude Code 的入口来写，不要安到另一边的产品上。
+
+| 能力 | Claude Code | Codex |
+| --- | --- | --- |
+| 定时调度 | `/loop`，后台定时 worker | Automations，daily / weekly，以及自定义 cron |
+| 跑到条件满足 | `/goal` | 靠 automation 重跑加判断 |
+| 并行隔离 | `--worktree` / `-w` | 专用 background worktree，结果进 Triage 收件箱 |
+| 子 agent | Subagents / Agent Teams，`.claude/agents/` | `.codex/agents/` 里的 TOML 定义 |
+| 外部连接 | MCP 与 Plugins | MCP connector |
+| 显式调技能 | Skills（`SKILL.md`） | `$skill-name` |
+| 关机也跑 | Cloud Routines，跑在云端 | 规划中的 Codex Jobs |
+
+MCP 跨两边兼容，一边写好的 connector，挪到另一边常常能直接用。Cursor 的 Background Agents、subagents、Cloud Agents 能力相近，使用前核对其最新 changelog。
+
+### 检查清单
+
+动手之前，对着这六条过一遍。缺哪条，loop 就在那条上有风险。
+
+| 要素 | 问自己 |
+| --- | --- |
+| 发现源 | 它定时去读什么？CI、issue、commit，还是收件箱 |
+| 状态文件 | 跨轮的记忆落在哪个磁盘文件上 |
+| evaluator | 有没有一个独立的、会说「不」的检查 |
+| 隔离 | 并行的 agent 是不是各自一个 worktree |
+| token 上限 | 有没有设花费的天花板，跑飞了由谁拦住 |
+| 人工复核点 | 哪一步停下来等人看一眼，避免一路自动到底 |
+
+前两条决定 loop 能不能跑，后四条决定它跑起来会不会闯祸。只搭前两条就上线，得到的是一个没人看着、也没人能拦的循环。
+
+第一个 loop 宁可小，也要把会说「不」的检查和人工复核点装齐。搭好之后，仍然按工程师的方式读它的产出、保留自己的判断。
+
+## 参考
+
+上文参考了这些材料：
+
+- 花叔，《Loop Engineering 橙皮书》，v260615，2026-06-15。[在线阅读](https://www.huasheng.ai/orange-books/loop-engineering/read/)，[开源仓库](https://github.com/alchaincyf/loop-engineering-orange-book)。该书以 MIT License 发布，Copyright (c) 2026 HuaShu (花叔)。
+- Addy Osmani，[Loop Engineering](https://addyosmani.com/blog/loop-engineering/)，2026-06-07。
+- 上一层的笔记：[learn harness engineering](/posts/articles/learn-harness-engineering)。
