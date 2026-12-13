@@ -186,3 +186,194 @@ body:has(#enable-section-numbers) {
     }
   }
 }
+
+/* Teamwork reading notes: original illustration palette, follows the theme toggle */
+:root {
+  --seh-surface: #ffffff;
+  --seh-surface2: #f4f3ef;
+  --seh-ink: #24221d;
+  --seh-muted: #6f6a5e;
+  --seh-faint: #6e6759;
+  --seh-line: #e4e1d8;
+  --seh-line2: #d4d0c3;
+  --seh-accent: #9a4a1f;
+  --seh-accent-ink: #843c15;
+  --seh-accent-soft: #f8ede3;
+  --seh-blue: #1f5f8b;
+  --seh-blue-soft: #e9f1f7;
+  --seh-green: #1e7a4c;
+  --seh-green-soft: #e9f4ec;
+  --seh-plum: #6d4a8a;
+  --seh-gold: #8a6d1f;
+  --seh-gold-soft: #f6f0da;
+  --seh-shadow: 0 1px 3px rgba(50, 40, 20, 0.07), 0 10px 28px rgba(50, 40, 20, 0.05);
+}
+
+html.dark {
+  --seh-surface: #1e1c19;
+  --seh-surface2: #242220;
+  --seh-ink: #ece7db;
+  --seh-muted: #a89f8d;
+  --seh-faint: #a39a86;
+  --seh-line: #33302a;
+  --seh-line2: #423e35;
+  --seh-accent: #d9905f;
+  --seh-accent-ink: #e8a878;
+  --seh-accent-soft: #2e2118;
+  --seh-blue: #7db3d9;
+  --seh-blue-soft: #1b2836;
+  --seh-green: #6fc491;
+  --seh-green-soft: #182a20;
+  --seh-plum: #bb9ad9;
+  --seh-gold: #d9bc6f;
+  --seh-gold-soft: #2e2817;
+  --seh-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+#content-area .seh-layers,
+#content-area .seh-nums {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 1.25rem 0;
+}
+
+#content-area .seh-layers {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+#content-area .seh-layer,
+#content-area .seh-num,
+#content-area .seh-metaphor {
+  background: var(--seh-surface);
+  border: 1px solid var(--seh-line);
+  border-radius: 14px;
+  box-shadow: var(--seh-shadow);
+}
+
+#content-area .seh-layer,
+#content-area .seh-num {
+  padding: 16px 18px;
+  text-align: center;
+}
+
+#content-area .seh-l1 { border-color: var(--seh-blue); }
+#content-area .seh-l2 { border-color: var(--seh-green); }
+#content-area .seh-l3 { border-color: var(--seh-plum); }
+
+#content-area .seh-ltag,
+#content-area .seh-mlabel {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--seh-accent);
+}
+
+#content-area .seh-ltag { color: var(--seh-muted); }
+
+#content-area .seh-lname,
+#content-area .seh-mtitle {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  font-weight: 700;
+  color: var(--seh-ink);
+  line-height: 1.35;
+}
+
+#content-area .seh-lname { font-size: 24px; margin-top: 2px; }
+#content-area .seh-len {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--seh-faint);
+}
+#content-area .seh-layer p,
+#content-area .seh-cap {
+  font-size: 14.5px;
+  color: var(--seh-muted);
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+
+#content-area .seh-big {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--seh-accent);
+  line-height: 1.1;
+}
+
+#content-area .seh-metaphor {
+  padding: 18px 20px 8px;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+#content-area .seh-mtitle {
+  font-size: 18px;
+  margin: 4px 0 8px;
+}
+
+#content-area .seh-metaphor p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--seh-ink);
+}
+
+#content-area .seh-fig {
+  margin: 1.6rem 0;
+}
+
+#content-area .seh-swap {
+  display: block;
+}
+
+#content-area .seh-swap img {
+  width: 100%;
+  height: auto;
+}
+
+#content-area .seh-on-dark {
+  display: none;
+}
+
+html.dark #content-area .seh-on-light {
+  display: none;
+}
+
+html.dark #content-area .seh-on-dark {
+  display: block;
+}
+
+#content-area .seh-caption {
+  font-size: 13.5px;
+  color: var(--seh-muted);
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+#content-area .seh-keyline {
+  font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: 18.5px;
+  line-height: 1.75;
+  color: var(--seh-ink);
+  border-left: 3px solid var(--seh-accent);
+  padding: 4px 0 4px 18px;
+  margin: 1.6rem 0;
+}
+
+#content-area .seh-keyline .seh-en {
+  display: block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--seh-faint);
+  margin-top: 6px;
+}
+
+@media (max-width: 720px) {
+  #content-area .seh-layers,
+  #content-area .seh-nums {
+    grid-template-columns: 1fr;
+  }
+}

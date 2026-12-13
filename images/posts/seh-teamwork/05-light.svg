@@ -1,0 +1,9 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" role="img" aria-label="示意图：一口井只被取水、无人补给，水位逐年下降">
+          <path d="M300 20 V130 M420 20 V130" stroke="#d4d0c3" stroke-width="3"/>
+          <rect x="285" y="95" width="150" height="35" fill="#e9f1f7"/>
+          <text x="360" y="70" text-anchor="middle" font-size="13" fill="#6f6a5e">水位：只剩井底一层</text>
+          <text x="150" y="60" text-anchor="middle" font-size="13.5" font-weight="700" fill="#24221d">只取水的人</text>
+          <text x="150" y="82" text-anchor="middle" font-size="12" fill="#6f6a5e">活都给专家 · 别人不练</text>
+          <text x="570" y="60" text-anchor="middle" font-size="13.5" font-weight="700" fill="#24221d">养井的动作</text>
+          <text x="570" y="82" text-anchor="middle" font-size="12" fill="#6f6a5e">带人 · 轮换 · 留机会练习</text>
+        </svg>

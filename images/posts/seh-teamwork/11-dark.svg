@@ -1,0 +1,9 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" role="img" aria-label="示意图：同样的水量增幅，宽河道顺畅流过，窄河道溢出堤岸">
+          <path d="M30 40 C 150 30, 220 55, 330 45" fill="none" stroke="#7db3d9" stroke-width="10" stroke-linecap="round"/>
+          <path d="M30 95 C 150 105, 220 90, 330 100" fill="none" stroke="#423e35" stroke-width="3"/>
+          <text x="180" y="125" text-anchor="middle" font-size="12.5" fill="#a89f8d">河道宽：水大，流得更远</text>
+          <path d="M390 55 C 480 50, 540 60, 690 52" fill="none" stroke="#7db3d9" stroke-width="12" stroke-linecap="round"/>
+          <path d="M390 68 C 480 72, 560 66, 690 70" fill="none" stroke="#d9905f" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="540" y="125" text-anchor="middle" font-size="12.5" fill="#a89f8d">河道窄：水一大，先漫堤</text>
+          <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#ece7db">水量 = 被 AI 放大的个人产出 · 河道 = 协调系统</text>
+        </svg>

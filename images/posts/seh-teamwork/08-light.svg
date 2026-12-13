@@ -1,0 +1,8 @@
+<svg style="font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" role="img" aria-label="示意图：学员握方向盘有人帮看路，与只坐副驾看别人开，对比学习效果">
+          <rect x="40" y="25" width="300" height="80" rx="10" fill="#e9f4ec" stroke="#d4d0c3"/>
+          <text x="190" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#24221d">握方向盘 + 有人帮看路</text>
+          <text x="190" y="78" text-anchor="middle" font-size="12.5" fill="#6f6a5e">自己形成假设 · AI 帮实现/检验 · 自己诊断</text>
+          <rect x="380" y="25" width="300" height="80" rx="10" fill="#f4f3ef" stroke="#d4d0c3"/>
+          <text x="530" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#24221d">一直坐副驾</text>
+          <text x="530" y="78" text-anchor="middle" font-size="12.5" fill="#6f6a5e">只委托、只验收 · 置身推理之外</text>
+        </svg>
