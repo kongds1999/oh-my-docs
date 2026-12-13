@@ -1,17 +1,13 @@
 ---
 title: "从一句句喂 prompt，到设计会自己跑的循环"
 sidebarTitle: "learn loop engineering"
-description: "按《Loop Engineering 橙皮书》v260615 整理：四层栈、五个动作、六个零件、生成器与评判器、真实循环、四笔代价，以及第一个 loop 的检查清单。"
+description: "循环工程把负责 prompt agent 的人换成一套系统：四层栈、五个动作、六个零件、生成器与评判器、真实循环、四笔代价，以及第一个 loop。"
 date: 2026-12-13
 ---
 
 <Note>
 循环工程，就是把「那个负责 prompt agent 的人」换成一套系统。你设计的对象，从 agent 的一次行为，变成驱动 agent 反复开工的整个系统。
 </Note>
-
-本文按花叔《Loop Engineering 橙皮书》2026 年 6 月版（v260615）整理成学习笔记，并对照 [Addy Osmani 的同名文章](https://addyosmani.com/blog/loop-engineering/) 核对了定义、零件和代价。站点里上一层的笔记见 [learn harness engineering](/posts/articles/learn-harness-engineering)。
-
-产品命令会随版本变化。下文里的 `/loop`、`/goal`、调度间隔，按这本书 2026 年 6 月写下的现状记录；落地时以各产品官方文档为准。
 
 ## 它是什么
 
@@ -75,7 +71,7 @@ flowchart TB
 
 循环每转一圈，都在干一件具体的活：发现值得做的事，交给 agent，验证结果，把状态存下来，再决定下一步。五个动作是发现、交付、验证、持久化、调度。少一个，循环就转不起来，或者转起来也是空转。
 
-书里用 Addy 的早晨 triage loop 把这一圈串起来。早上一个 automation 自动跑起来。一个 triage skill 去读昨天 CI 失败的测试、还开着的 issue、最近的 commit，把分诊结果写进 markdown 或 Linear 看板。每个值得动手的发现，开一个隔离的 worktree。一个子 agent 起草修复，第二个子 agent 对照项目的 skill 和测试做审查。connector 自动开 PR、更新 ticket。处理不了的进收件箱等人。状态文件留着，第二天接着这里跑。
+可以用 Addy 的早晨 triage loop 把这一圈串起来。早上一个 automation 自动跑起来。一个 triage skill 去读昨天 CI 失败的测试、还开着的 issue、最近的 commit，把分诊结果写进 markdown 或 Linear 看板。每个值得动手的发现，开一个隔离的 worktree。一个子 agent 起草修复，第二个子 agent 对照项目的 skill 和测试做审查。connector 自动开 PR、更新 ticket。处理不了的进收件箱等人。状态文件留着，第二天接着这里跑。
 
 能自动的全自动，处理不了的停下来等人。
 
@@ -231,7 +227,7 @@ Claude Code 里有一个命令把这个结构做成了产品能力，叫 `/goal`
 /goal all tests in test/auth pass and the lint step is clean
 ```
 
-关键是谁来判定满足了没有。书中引用的官方说明是：每跑完一轮，一个又小又快的模型检查条件是否成立。不成立，就再跑一轮，而不是把控制权交还给你。是否完成，由一个新的模型判定，干活的那个模型不负责给自己放行。
+关键是谁来判定满足了没有。官方说明是：每跑完一轮，一个又小又快的模型检查条件是否成立。不成立，就再跑一轮，而不是把控制权交还给你。是否完成，由一个新的模型判定，干活的那个模型不负责给自己放行。
 
 这是 maker-checker（生产者与检查者）原则用在停止条件上。干活的 agent 是 maker，那个新模型是 checker。它没参与这一轮的工作，没有自我说服的包袱，只能去看测试结果。底层是一个基于 prompt 的 Stop hook，每轮拦一下，判定不通过就不放行。
 
@@ -242,7 +238,7 @@ Claude Code 里有一个命令把这个结构做成了产品能力，叫 `/goal`
 | agent 自评 | 干活的那个 agent | 带着自我说服，倾向于给自己通过 |
 | `/goal` | 每轮换一个新的小模型 | 没有这轮的包袱，只能看客观条件 |
 
-书中把 `/goal` 记为 Claude Code 的命令。`/loop` 是按时间间隔定时重跑，属于调度，和「跑到条件满足为止」是两件事。Addy 的原文同时写到，Codex 也有同样叫 `/goal` 的能力：跨轮工作，直到可验证的停止条件成立，并带有暂停、恢复和清除。命令是否可用，以当时的官方文档为准。
+`/goal` 是 Claude Code 的命令。`/loop` 是按时间间隔定时重跑，属于调度，和「跑到条件满足为止」是两件事。Codex 也有同样叫 `/goal` 的能力：跨轮工作，直到可验证的停止条件成立，并带有暂停、恢复和清除。命令是否可用，以各产品当时的官方文档为准。
 
 一个 loop 能产出什么，取决于 generator；它不会产出什么，取决于 evaluator。没有后者，loop 跑得越久，没人喊停的产出就越多。
 
@@ -262,7 +258,7 @@ Claude Code 里有一个命令把这个结构做成了产品能力，叫 `/goal`
 
 ### Stripe 的 Minions
 
-把 loop 推到企业规模，书中引用的是 Stripe 的 Minions。数字来自 Stripe 工程师 Steve Kaliski 在播客《How I AI》里的讲述：每周合并 1300 多个 PR，这些改动由系统产出。
+把 loop 推到企业规模，可以看 Stripe 的 Minions。Stripe 工程师 Steve Kaliski 在播客《How I AI》里讲过：每周合并 1300 多个 PR，这些改动由系统产出。
 
 触发方式很轻。在 Slack 里 @ 一下 Minion bot，或者给某条消息加一个 emoji 反应，发出去之后就可以离开。
 
@@ -270,7 +266,7 @@ Claude Code 里有一个命令把这个结构做成了产品能力，叫 `/goal`
 
 让模型自己去找上下文，是最不可控的环节。它可能搜错、漏掉，也可能为了凑答案补出不存在的内容。Stripe 的做法是把「找资料」这种能写成规则的活交给确定性代码。模型负责在材料齐全的前提下写代码。能用确定性逻辑解决的步骤，交给确定性逻辑。这条线划在哪里，直接决定这个 loop 靠不靠谱。
 
-Minions 建在开源工具 Goose 的一个 fork 上。书中概括的论点是：可靠性来自约束的质量，模型大小排在后面。
+Minions 建在开源工具 Goose 的一个 fork 上。可靠性来自约束的质量，模型大小排在后面。
 
 架构是六层，确定性的 gate 和模型的生成步骤交替咬合。agent 写完代码，一段硬编码的 pipeline 跑 linter，agent 跳不过去；agent 去修 lint；修完后，硬编码的步骤执行 git commit。沙箱用 Devbox，跑在 EC2 上，按用完即弃的方式管理。每个 agent 的工作环境都可以随时换掉。坏了就起一个新的。这样大量 agent 同时跑时，不会有某个环境因为「正在用」而不能替换。约束的质量，体现在这些工程决定里。
 
@@ -286,7 +282,7 @@ Minions 建在开源工具 Goose 的一个 fork 上。书中概括的论点是�
 
 ### 调度跑在哪里
 
-本地的 `/loop` 和桌面定时任务都要求机器开着。机器一关，loop 就停。要在关机后继续跑，书中给出的路径是 Cloud Routines，或者 GitHub Actions 的 schedule 触发。
+本地的 `/loop` 和桌面定时任务都要求机器开着。机器一关，loop 就停。要在关机后继续跑，用 Cloud Routines，或者 GitHub Actions 的 schedule 触发。
 
 | | Cloud Routines | Desktop 定时任务 | `/loop` |
 | --- | --- | --- | --- |
@@ -304,11 +300,11 @@ Minions 建在开源工具 Goose 的一个 fork 上。书中概括的论点是�
 
 `/loop` 用的是标准 cron 表达式，五个字段，最小粒度一分钟。设置 `CLAUDE_CODE_DISABLE_CRON=1` 可以关掉。这层调度本来就是运维里的常规做法，循环工程是把 agent 挂上去。
 
-书中记录的 Codex 入口是 Automations：可以设 daily、weekly，也可以用 cron 自定义。它跑在专用的 background worktree 里，结果汇进 Triage 收件箱，等人回来看。本地 automation 同样要开机。书在 2026 年 6 月写下时，Codex 自己的云端 Jobs 还在规划中。
+Codex 的入口是 Automations：可以设 daily、weekly，也可以用 cron 自定义。它跑在专用的 background worktree 里，结果汇进 Triage 收件箱，等人回来看。本地 automation 同样要开机。到 2026 年 6 月，Codex 自己的云端 Jobs 还在规划中。
 
 这三个例子连成一条线：个人能搭，企业能规模化，调度有本地和云端可选。循环工程已经出现在个人机器和公司的 CI 里。
 
-书中也提醒，有些流传很广的数字适合谨慎对待，例如「Anthropic 约九成 Claude Code 由它自己写」「Nubank 迁移百万行 ETL 提效 12 倍」。这些多是二手综述，当作参照即可。这一章三个案例的细节，书中说明都能追到一手出处。
+有些流传很广的数字适合谨慎对待，例如「Anthropic 约九成 Claude Code 由它自己写」「Nubank 迁移百万行 ETL 提效 12 倍」。这些多是二手综述，当作参照即可。上面三个案例的细节都能追到一手出处。
 
 ## 四笔代价
 
@@ -413,7 +409,7 @@ Minions 建在开源工具 Goose 的一个 fork 上。书中概括的论点是�
 
 第一个 loop 应该小到几乎不像一个系统，就是一个会定时帮你看一眼的小东西。Stripe 那种每周上千个 PR 的流水线是更后面的规模，适合当作参照，不适合当作起点。
 
-书中建议从 Claude Code 的 `/loop` 开始。它在 Claude Code v2.1.72 之后可用，作用是按时间间隔把同一件事重跑一遍。
+可以从 Claude Code 的 `/loop` 开始。它在 Claude Code v2.1.72 之后可用，作用是按时间间隔把同一件事重跑一遍。
 
 ### 先跑起来
 
@@ -449,7 +445,7 @@ Minions 建在开源工具 Goose 的一个 fork 上。书中概括的论点是�
 
 这一步最关键，也最容易被跳过。循环里要有一个能说「不」的检查，否则它会反复自我确认。
 
-Claude Code 里现成的工具是 `/goal`，书中记录为 v2.1.139 之后可用。它跑到某个条件满足为止，判断条件是否成立的，是另一个模型。
+Claude Code 里现成的工具是 `/goal`，v2.1.139 之后可用。它跑到某个条件满足为止，判断条件是否成立的，是另一个模型。
 
 ```text
 /goal all tests in test/auth pass and the lint step is clean
@@ -459,25 +455,25 @@ Claude Code 里现成的工具是 `/goal`，书中记录为 v2.1.139 之后可�
 
 ### 加上 worktree
 
-前面几步搭完，已经有一个能自己跑的单线 loop。要让它同时做几件事，用 git worktree。书中记录的 Claude Code 用法是 `--worktree` 或 `-w`，给每个后台 agent 开一个独立 worktree。
+前面几步搭完，已经有一个能自己跑的单线 loop。要让它同时做几件事，用 git worktree。Claude Code 用 `--worktree` 或 `-w`，给每个后台 agent 开一个独立 worktree。
 
 隔离开之后，并行的 agent 才能各改各的，避免写到同一个文件。
 
-### 书中的工具对照（2026 年 6 月）
+### 工具对照（2026 年 6 月）
 
-下表按橙皮书 v260615 记录。命令名不要安到另一边的产品上。`/loop`、`/goal` 在这本书里按 Claude Code 的入口来写。
+命令会随版本变化，落地时以各产品官方文档为准。`/loop`、`/goal` 按 Claude Code 的入口来写，不要安到另一边的产品上。
 
 | 能力 | Claude Code | Codex |
 | --- | --- | --- |
 | 定时调度 | `/loop`，后台定时 worker | Automations，daily / weekly，以及自定义 cron |
-| 跑到条件满足 | `/goal` | 书中记为靠 automation 重跑加判断 |
+| 跑到条件满足 | `/goal` | 靠 automation 重跑加判断 |
 | 并行隔离 | `--worktree` / `-w` | 专用 background worktree，结果进 Triage 收件箱 |
 | 子 agent | Subagents / Agent Teams，`.claude/agents/` | `.codex/agents/` 里的 TOML 定义 |
 | 外部连接 | MCP 与 Plugins | MCP connector |
 | 显式调技能 | Skills（`SKILL.md`） | `$skill-name` |
-| 关机也跑 | Cloud Routines，跑在云端 | 书中记为规划中的 Codex Jobs |
+| 关机也跑 | Cloud Routines，跑在云端 | 规划中的 Codex Jobs |
 
-MCP 跨两边兼容，一边写好的 connector，挪到另一边常常能直接用。书中对 Cursor 的 Background Agents、subagents、Cloud Agents 只作了能力相近的说明，并注明版本细节来自二手信息，使用前应核对其最新 changelog。
+MCP 跨两边兼容，一边写好的 connector，挪到另一边常常能直接用。Cursor 的 Background Agents、subagents、Cloud Agents 能力相近，使用前核对其最新 changelog。
 
 ### 检查清单
 
@@ -496,8 +492,10 @@ MCP 跨两边兼容，一边写好的 connector，挪到另一边常常能直接
 
 第一个 loop 宁可小，也要把会说「不」的检查和人工复核点装齐。搭好之后，仍然按工程师的方式读它的产出、保留自己的判断。
 
-## 来源
+## 参考
+
+上文参考了这些材料：
 
 - 花叔，《Loop Engineering 橙皮书》，v260615，2026-06-15。[在线阅读](https://www.huasheng.ai/orange-books/loop-engineering/read/)，[开源仓库](https://github.com/alchaincyf/loop-engineering-orange-book)。该书以 MIT License 发布，Copyright (c) 2026 HuaShu (花叔)。
 - Addy Osmani，[Loop Engineering](https://addyosmani.com/blog/loop-engineering/)，2026-06-07。
-- 同系列的上一层笔记：[learn harness engineering](/posts/articles/learn-harness-engineering)。
+- 上一层的笔记：[learn harness engineering](/posts/articles/learn-harness-engineering)。
