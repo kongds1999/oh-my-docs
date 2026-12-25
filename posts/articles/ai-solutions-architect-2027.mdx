@@ -1,351 +1,244 @@
 ---
-title: "如何在 2027 年成为 AI 解决方案架构师"
-sidebarTitle: "AI 解决方案架构师"
-description: "按原工作簿 8 页、14 节的顺序与版式落成：岗位边界、云与系统构件、退款路径设计、护栏评估、成本故障，以及四个项目和六个月计划。"
+title: 如何在 2027 年成为 AI 解决方案架构师
+sidebarTitle: AI 解决方案架构师
+description: Vineer 工作簿的中文凝练：岗位做什么、2027 年为什么值得进入，以及从一朵云、系统构件到退款路径、护栏、成本、故障和六个月计划的练习路线。
 date: 2026-12-25
-mode: wide
 ---
 
-<div className="asa">
-  <div className="notice">
-    <p><strong>中文凝练版</strong> · 按原工作簿 8 页、14 节的顺序与版式逐页概括转述，非逐字翻译，原文见原帖。</p>
-    <a href="https://x.com/vineerpasam/status/2136070627476078688" target="_blank" rel="noopener">查看原帖 ↗</a>
+<Note>
+架构师的工作，是为一个业务问题选定系统的形态，并在效果、成本、可靠性、安全与交付速度之间，做出能向别人解释清楚的取舍。
+</Note>
+
+这篇文章整理的是 Vineer（@vineerpasam）2026-12-24 发布的工作簿。原帖标题是 **How to become an AI Solutions Architect in 2027**。文中的职位样本、百分比和工资数字，都沿用原帖所引口径。原文链接见文末。
+
+AI 解决方案架构师，是技术与业务之间的桥梁。这个岗位要为业务问题选定系统形态，并解释清楚为什么这样选。
+
+<div className="seh-layers">
+  <div className="seh-layer">
+    <div className="seh-ltag">路线</div>
+    <div className="seh-lname">8 个阶段</div>
+    <p>从一朵云、系统构件，练到退款路径、护栏、评估、成本和故障。</p>
   </div>
-  <div className="pager" role="navigation" aria-label="页码导航">
-    <a href="#p1">封面 · 第 1 节</a><a href="#p2">第 2–3 节</a><a href="#p3">第 4–5 节</a><a href="#p4">第 6 节</a>
-    <a href="#p5">第 7–8 节</a><a href="#p6">第 9–10 节</a><a href="#p7">第 11–12 节</a><a href="#p8">第 13–14 节</a>
+  <div className="seh-layer">
+    <div className="seh-ltag">作品</div>
+    <div className="seh-lname">4 个项目</div>
+    <p>每个项目都留齐架构图、评估结果、成本估算和故障处理说明。</p>
   </div>
-
-  <div className="workbook">
-
-
-  <section className="page" id="p1">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>01 / 08</span></div>
-    <div className="page-body">
-      <p className="cover-kicker">Section 1 · 总览</p>
-      <h1>如何在 2027 年成为 AI 解决方案架构师<span className="en">How to become an AI Solutions Architect in 2027</span></h1>
-      <p className="lede">这个岗位的重心，不是亲手训练模型，也不是把工具堆满一墙，而是<strong>为一个业务问题选定系统的形态</strong>，并在效果、成本、可靠性、安全与交付速度之间，做出<strong>能向别人解释清楚的取舍</strong>。</p>
-      <p className="byline">VINEER（@vineerpasam）· 2026-12-24 · <a href="https://x.com/vineerpasam/status/2136070627476078688" target="_blank" rel="noopener">原文见原帖 ↗</a></p>
-
-      <div className="framework">
-        <div><div className="num">8</div><div className="what">个学习阶段</div></div>
-        <div><div className="num">4</div><div className="what">个可展示项目</div></div>
-        <div><div className="num">6<span style={{fontSize: ".55em"}}> 个月</span></div><div className="what">约 · 落地计划</div></div>
-      </div>
-
-      <div className="route">
-        <h3>全篇路线</h3>
-        <ol>
-          <li>先看清岗位本身与市场在要什么（第 2–3 节）</li>
-          <li>再依次补齐：<strong>云、系统构件、系统设计</strong>（第 4–6 节）</li>
-          <li>然后是<strong>限制与护栏、测试评估、成本、故障处理</strong>（第 7–10 节）</li>
-          <li>最后练<strong>表达与捍卫设计</strong>，用四个项目和六个月计划落地（第 11–14 节）</li>
-        </ol>
-      </div>
-      <div className="rule"><span className="tag">贯穿全篇的问题</span><p>每个阶段都追问一句：AI 在这里，到底帮在哪里最大？</p></div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
-
-  <section className="page" id="p2">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>02 / 08</span></div>
-    <div className="page-body">
-      <div className="cols">
-        <section>
-          <p className="sec-label">Section 2</p>
-          <h2>这个岗位到底做什么</h2>
-          <p>先把四类角色分开，架构师的位置才清楚：</p>
-          <table>
-            <caption>四类角色，各管什么</caption>
-            <thead><tr><th scope="col">角色</th><th scope="col">重心</th></tr></thead>
-            <tbody>
-              <tr><td>AI 工程师</td><td>把模型接进应用，做出能用的功能</td></tr>
-              <tr><td>机器学习工程师</td><td>模型本身：训练、调优、数据与效果</td></tr>
-              <tr className="hl"><td>AI 解决方案架构师</td><td><strong>决定系统怎样组成、为何这样选、风险由谁承担</strong></td></tr>
-              <tr><td>产品 / 业务角色</td><td>问题定义与优先级：先解决什么、为谁解决</td></tr>
-            </tbody>
-          </table>
-          <p>架构师的交付物不只是代码，而是一份<strong>各方共同认可的设计</strong>，加上<strong>写下来的理由记录</strong>。工作中很大一块，是和人讨论、澄清约束、消除歧义，让相关方对同一个方案达成一致。</p>
-          <div className="rule"><span className="tag">金句</span><p>工程师留下代码，架构师留下设计决定——和写下来的理由。</p></div>
-        </section>
-
-        <section>
-          <p className="sec-label">Section 3</p>
-          <h2>为什么 2027 年值得进入</h2>
-          <ul>
-            <li><strong>考试方向在变。</strong>AWS 于 2026 年 11 月更新相关专业架构师考试，新要求加入 <strong>11 项</strong>生成式 AI / 智能体能力。</li>
-            <li><strong>企业开始认真算账。</strong>KPMG 2026 年数据：<strong>49%</strong> 受访领导者曾因成本相对价值过高，削减、推迟或暂停 AI 智能体项目——能设计更便宜方案的人更值钱。</li>
-            <li><strong>招聘需求有据可查。</strong>看职位里反复出现的技能，而不是听传闻。</li>
-          </ul>
-          <h3>职位要求出现频率</h3>
-          <p className="tbl-note" style={{marginTop: "4px"}}>Axial Search，36,909 条美国职位</p>
-          <div className="bars" role="img" aria-label="横向条形图：云约 64%、AI 模型约 44%、Python 约 43%、监控约 41%、搜索与 RAG 约 29%、明确写 AWS 认证仅约 2.3%">
-            <div className="bar-row"><span className="lab">云</span><span className="bar-track"><span className="bar-fill" style={{width: "64%"}}></span></span><span className="val">约 64%</span></div>
-            <div className="bar-row"><span className="lab">AI 模型</span><span className="bar-track"><span className="bar-fill" style={{width: "44%"}}></span></span><span className="val">约 44%</span></div>
-            <div className="bar-row"><span className="lab">Python</span><span className="bar-track"><span className="bar-fill" style={{width: "43%"}}></span></span><span className="val">约 43%</span></div>
-            <div className="bar-row"><span className="lab">监控</span><span className="bar-track"><span className="bar-fill" style={{width: "41%"}}></span></span><span className="val">约 41%</span></div>
-            <div className="bar-row"><span className="lab">搜索 / RAG</span><span className="bar-track"><span className="bar-fill" style={{width: "29%"}}></span></span><span className="val">约 29%</span></div>
-            <div className="bar-row"><span className="lab">明确写 AWS 认证</span><span className="bar-track"><span className="bar-fill faint" style={{width: "2.3%"}}></span></span><span className="val">约 2.3%</span></div>
-          </div>
-          <p>结论：证书很少被直接写进职位要求，但备考学到的知识有用。市场反复要的，是<strong>云、模型应用、Python、可观测性与检索</strong>。</p>
-        </section>
-      </div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
-
-  <section className="page" id="p3">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>03 / 08</span></div>
-    <div className="page-body">
-      <div className="cols">
-        <section>
-          <p className="sec-label">Section 4 · 阶段 1</p>
-          <h2>先学好一朵云</h2>
-          <p><strong>只选一家，深入下去</strong>，不要几家都浅尝辄止。要理解的是计算、存储、网络、身份与权限、托管 AI 服务，以及它们如何组合成一个<strong>真正能运行的系统</strong>。</p>
-          <div className="flow" role="img" aria-label="流程图：用户请求进入应用与 AI 服务，再连接数据与外部服务">
-            <div className="box">用户请求</div>
-            <div className="arrow"></div>
-            <div className="box soft">应用与 AI 服务<small>计算 · 身份权限 · 托管模型</small></div>
-            <div className="arrow"></div>
-            <div className="box deep">数据与外部服务<small>存储 · 网络 · 第三方接口</small></div>
-          </div>
-          <div className="rule"><span className="tag">规则</span><p>先能把系统真正部署、保护、观察起来，再谈高级架构——知道服务名，不等于会做设计。</p></div>
-        </section>
-
-        <section>
-          <p className="sec-label">Section 5 · 阶段 2</p>
-          <h2>掌握系统构件</h2>
-          <p>逐个弄清每件构件解决什么问题：<strong>API、队列、数据库、缓存、对象存储、向量检索、模型调用</strong>。再掌握几组基本选择：同步还是异步、状态放在哪里、失败后如何重试。</p>
-          <div className="flow" role="img" aria-label="构件连接流程图：请求经 API 进入，同步路径查缓存与数据库，异步任务进队列，检索与模型调用在侧">
-            <div className="box">请求 → API<small>入口与契约</small></div>
-            <div className="arrow"></div>
-            <div className="box soft">缓存 / 数据库 / 对象存储<small>状态各归其位</small></div>
-            <div className="arrow"></div>
-            <div className="box soft">队列<small>异步任务，失败可重试</small></div>
-            <div className="arrow"></div>
-            <div className="box deep">向量检索 + 模型调用<small>需要时才请 AI 出场</small></div>
-          </div>
-          <p>先分清<strong>职责边界</strong>，再谈替换哪家厂商。核心能力是能解释<strong>为什么这个构件在这里、状态归谁管、失败时怎么办</strong>——而不是背一份产品清单。</p>
-        </section>
-      </div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
-
-  <section className="page" id="p4">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>04 / 08</span></div>
-    <div className="page-body">
-      <p className="sec-label">Section 6 · 阶段 3</p>
-      <h2>用一个完整系统练设计</h2>
-      <p style={{maxWidth: "40em"}}>贯穿案例是一条<strong>退款处理路径</strong>。练习的第一步不是画模型调用，而是先把<strong>整条业务流程</strong>画出来：谁提交、依据什么判断、谁批准、钱怎么退、事后如何追溯。</p>
-      <div className="split" style={{marginTop: "26px"}}>
-        <div className="flow" role="img" aria-label="退款流程图：客户提交诉求，系统读取理解消息，查询订单与政策依据，判断是否符合规则，必要时转人工批准，执行退款，通知客户并保留日志">
-          <div className="box">客户提交退款诉求</div>
-          <div className="arrow"></div>
-          <div className="box soft">系统读取并理解消息<small>AI 最有价值的一步</small></div>
-          <div className="arrow"></div>
-          <div className="box">查询订单与政策依据</div>
-          <div className="arrow"></div>
-          <div className="box decide">符合退款规则？</div>
-          <div className="arrow"><span className="yes">必要时 ↓</span></div>
-          <div className="box">转人工批准</div>
-          <div className="arrow"></div>
-          <div className="box deep">执行退款 → 通知客户<small>全程留日志，可追溯</small></div>
-        </div>
-        <div>
-          <h3 style={{marginTop: "0"}}>AI 放在哪一步</h3>
-          <p>这条路径里，AI 最有价值的环节是<strong>读懂非结构化的客户消息</strong>——人话千变万化，正是确定性代码不擅长、模型擅长的事。</p>
-          <h3>哪几步不交给模型</h3>
-          <p><strong>金额、资格、支付</strong>这类关键动作，由规则、校验与人工闸门控制。模型可以建议，不能越过财务与权限的控制直接动手。</p>
-          <div className="rule"><span className="tag">规则</span><p>先画业务路径和责任边界，再决定哪里需要 AI。</p></div>
-        </div>
-      </div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
-
-  <section className="page" id="p5">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>05 / 08</span></div>
-    <div className="page-body">
-      <div className="cols">
-        <section>
-          <p className="sec-label">Section 7 · 阶段 4</p>
-          <h2>限制与护栏</h2>
-          <p>让系统在异常情况下仍然可控：<strong>速率、并发、超时、重试、令牌与预算上限、输入输出检查、权限范围</strong>，每一项都要事先定好。</p>
-          <table>
-            <caption>限制什么 · 超限怎么办</caption>
-            <thead><tr><th scope="col">限制</th><th scope="col">为什么</th><th scope="col">超限处理</th></tr></thead>
-            <tbody>
-              <tr><td>速率 / 并发</td><td>防打爆下游与账单</td><td>排队、<strong>降级</strong>或拒绝</td></tr>
-              <tr><td>超时 / 重试</td><td>防无限等待与重试风暴</td><td>上限内重试，之后<strong>转人工</strong></td></tr>
-              <tr><td>令牌 / 预算</td><td>成本有天花板</td><td>触顶即停并告警</td></tr>
-              <tr><td>输入 / 输出检查</td><td>拦住越界内容与动作</td><td>拦截并记录<strong>审计</strong>日志</td></tr>
-              <tr><td>权限范围</td><td>最小权限，防误操作</td><td>越权请求直接拒绝</td></tr>
-            </tbody>
-          </table>
-          <div className="rule"><span className="tag">规则</span><p>没有上限的智能体不是架构，只是风险敞口。</p></div>
-        </section>
-
-        <section>
-          <p className="sec-label">Section 8 · 阶段 5</p>
-          <h2>测试与评估</h2>
-          <p>准备一套<strong>有代表性的案例集</strong>，持续地测，而不是上线前演示一次。换模型、改提示、调检索，每次都要<strong>回归比较</strong>，确认没有悄悄变差。</p>
-          <table>
-            <caption>持续盯住的指标</caption>
-            <thead><tr><th scope="col">指标</th><th scope="col">看什么</th></tr></thead>
-            <tbody>
-              <tr><td>正确性</td><td>答案与动作是否做对</td></tr>
-              <tr><td>拒答 / 转人工</td><td>该停时停、不该停时不停</td></tr>
-              <tr><td>延迟</td><td>用户等得起吗</td></tr>
-              <tr><td>单次任务成本</td><td>每个完成任务花多少钱</td></tr>
-            </tbody>
-          </table>
-          <p>关键不是单次演示成功，而是能<strong>重复地证明改进真实存在</strong>，且其他指标没有被悄悄牺牲。</p>
-          <div className="rule"><span className="tag">金句</span><p>演示证明曾经成功，评估证明通常可靠。</p></div>
-        </section>
-      </div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
-
-  <section className="page" id="p6">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>06 / 08</span></div>
-    <div className="page-body">
-      <div className="cols">
-        <section>
-          <p className="sec-label">Section 9 · 阶段 6</p>
-          <h2>把成本算清楚</h2>
-          <p>别只看模型单价。把<strong>模型调用、令牌、基础设施、存储、检索、人工</strong>全部拆开，换算到<strong>单次请求、单个完成任务</strong>的成本上，账才算得明白。</p>
-          <table>
-            <caption>成本项 · 压降手段</caption>
-            <thead><tr><th scope="col">成本项</th><th scope="col">怎么压</th></tr></thead>
-            <tbody>
-              <tr><td>模型调用</td><td><strong>模型分级路由</strong>：简单任务用小模型</td></tr>
-              <tr><td>令牌</td><td>减少无效上下文，只喂需要的</td></tr>
-              <tr><td>重复请求</td><td><strong>缓存</strong>常见结果</td></tr>
-              <tr><td>批量任务</td><td><strong>批处理</strong>，不必实时就别实时</td></tr>
-              <tr><td>大模型</td><td>必要时才用，默认不用</td></tr>
-            </tbody>
-          </table>
-          <p>呼应第 3 节那个 <strong>49%</strong>：你的价值之一，是在效果可接受时把总成本降下来，并能向业务<strong>解释清这笔取舍</strong>。</p>
-        </section>
-
-        <section>
-          <p className="sec-label">Section 10 · 阶段 7</p>
-          <h2>为糟糕的一天做设计</h2>
-          <p>先枚举会坏什么：<strong>模型不可用、输出错误、重复执行、外部支付失败、数据过期、权限误配</strong>。每一种，都要预先想好应对。</p>
-          <div className="flow" role="img" aria-label="故障处理流程：检测异常，幂等重试防重复，切换备用路径，人工接管，事后追溯">
-            <div className="box">检测到异常</div>
-            <div className="arrow"></div>
-            <div className="box soft">幂等重试 · 防重复执行<small>退款不能因重试退两次</small></div>
-            <div className="arrow"></div>
-            <div className="box soft">备用路径 / 降级</div>
-            <div className="arrow"></div>
-            <div className="box deep">人工接管 → 事后追溯</div>
-          </div>
-          <div className="rule"><span className="tag">规则</span><p>先想清失败时如何停、如何退、如何让人接手，再谈正常路径多聪明。经验的价值，在于见过并预防过失败。</p></div>
-        </section>
-      </div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
-
-  <section className="page" id="p7">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>07 / 08</span></div>
-    <div className="page-body">
-      <div className="cols">
-        <section>
-          <p className="sec-label">Section 11 · 阶段 8</p>
-          <h2>讲清并捍卫你的设计</h2>
-          <p>向客户或面试官呈现时，备齐三样东西：<strong>一张图、一份简短的决策记录、一段取舍说明</strong>。内容覆盖六件事：</p>
-          <ul>
-            <li><strong>问题</strong>是什么，<strong>约束</strong>有哪些</li>
-            <li>考虑过哪些<strong>候选方案</strong></li>
-            <li>为什么<strong>选了这一个</strong></li>
-            <li><strong>成本与风险</strong>各是多少</li>
-            <li>还有哪些<strong>未决事项</strong></li>
-          </ul>
-          <p>顺序也很重要：<strong>先问清客户的问题，再给方案</strong>。表达不是包装，它本身就是架构工作的一部分——方案再好，讲不清、守不住，就落不了地。</p>
-          <div className="rule"><span className="tag">规则</span><p>不要一上来抛方案；先把问题问清楚。</p></div>
-        </section>
-
-        <section>
-          <p className="sec-label">Section 12</p>
-          <h2>四个可展示的项目</h2>
-          <p>用四个递进的项目把前面的阶段串起来，每个都留齐四样材料：<strong>架构图、评估结果、成本估算、故障处理说明</strong>。</p>
-          <ol>
-            <li><b>退款 / 客服流程</b>就是第 6 节那条路径，做成可演示的完整系统。</li>
-            <li><b>带检索的知识问答</b>练向量检索、引用依据与答不上来时怎么办。</li>
-            <li><b>文档处理</b>练非结构化输入的读取、校验与人工复核。</li>
-            <li><b>内部业务助手</b>练权限边界、审计与成本上限。</li>
-          </ol>
-          <p>要点是每个项目都<strong>经得起追问</strong>：为什么这样设计、测过什么、花多少钱、坏了怎么办——四问都有答案，项目才算数。</p>
-        </section>
-      </div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
-
-  <section className="page" id="p8">
-    <div className="masthead"><span>AI 解决方案架构师工作簿</span><span className="mid">2027 版</span><span>08 / 08</span></div>
-    <div className="page-body">
-      <div className="cols">
-        <section>
-          <p className="sec-label">Section 13</p>
-          <h2>谁会被录用</h2>
-          <p>先说实话：这通常<strong>不是第一份工作</strong>。36,909 条美国职位里，典型要求约 <strong>7 年</strong>经验，连初级也常要 <strong>5 年</strong>——见过故障的人，才更会为故障做计划。</p>
-          <p>后端、云、数据工程师离这个岗位最近；刚入行的话，先进这些岗位，在真实系统里练架构思维。雇主结构上，约<strong>四分之一</strong>职位在 IT 服务公司，咨询及其他专业服务占比接近，近<strong>一半</strong>来自 10,000 人以上的大公司。</p>
-          <table>
-            <caption>美国职位中位基本工资（仅披露薪酬的职位）</caption>
-            <thead><tr><th scope="col">级别</th><th scope="col" className="num">中位基本工资</th></tr></thead>
-            <tbody>
-              <tr><td>初级</td><td className="num">{'$162,000'}</td></tr>
-              <tr><td>高级</td><td className="num">{'$182,000'}</td></tr>
-              <tr><td>首席 / Principal</td><td className="num">{'$210,000'}</td></tr>
-              <tr className="total"><td>全部</td><td className="num">{'$189,000'}</td></tr>
-            </tbody>
-          </table>
-          <p>招聘自 8 月高峰后有所放缓——行情越紧，<strong>能拿得出手的作品</strong>越重要。</p>
-        </section>
-
-        <section>
-          <p className="sec-label">Section 14</p>
-          <h2>已有软件经验者的六个月计划</h2>
-          <p>六个月替代不了七年经验，但足够产出<strong>四个能讲清楚的项目</strong>。各阶段前后承接，尽量保持顺序。</p>
-          <table>
-            <caption>按月推进</caption>
-            <thead><tr><th scope="col">月份</th><th scope="col">做什么</th></tr></thead>
-            <tbody>
-              <tr><td>第 1 月</td><td>选一朵云，完成阶段 1–2</td></tr>
-              <tr><td>第 2 月</td><td>阶段 3：退款路径完整系统</td></tr>
-              <tr><td>第 3 月</td><td>阶段 4–5：限制护栏与测试评估</td></tr>
-              <tr><td>第 4 月</td><td>阶段 6–7：成本与故障处理</td></tr>
-              <tr><td>第 5 月</td><td>完成其余三个项目</td></tr>
-              <tr><td>第 6 月</td><td>阶段 8：每周呈现一个设计</td></tr>
-            </tbody>
-          </table>
-          <p>最后一月专练呈现：Databricks 2025 年面向解决方案架构师的指南，最后一步正是<strong>向虚构客户做一小时方案陈述</strong>。找个爱挑刺的朋友陪练——先问清问题，再给方案。</p>
-        </section>
-      </div>
-
-      <div className="closing">
-        <p>每个阶段都追问：<span className="hl">AI 在哪里帮助最大？</span>退款图里的答案是读懂消息——普通代码难以做好的那一步。</p>
-        <div className="cta">
-          <a href="https://x.com/vineerpasam/status/2136070627476078688" target="_blank" rel="noopener">读原帖全文 ↗</a>
-          <span>Vineer（@vineerpasam）· 2026-12-24</span>
-        </div>
-      </div>
-    </div>
-    <div className="page-foot">@vineerpasam</div>
-  </section>
-
+  <div className="seh-layer">
+    <div className="seh-ltag">节奏</div>
+    <div className="seh-lname">6 个月</div>
+    <p>六个月替代不了七年经验，但足够产出四个能讲清楚的项目。</p>
   </div>
-  <p className="src-note">本页为中文凝练版：按原工作簿 8 页、14 节的顺序与版式概括转述，英文仅保留标题与必要术语；完整原文与原图见<a href="https://x.com/vineerpasam/status/2136070627476078688" target="_blank" rel="noopener">原帖</a>。文中数据（职位样本、百分比、工资等）为原帖所引口径。</p>
 </div>
+
+八个阶段依次是：先学好一朵云，掌握系统构件，用一个完整系统练设计，加上限制与护栏，测试与评估，把成本算清楚，为糟糕的一天做设计，最后讲清并捍卫你的设计。
+
+## 这个岗位到底做什么
+
+先把四类角色分开，架构师的位置才清楚：
+
+| 角色 | 重心 |
+| --- | --- |
+| AI 工程师 | 把模型接进应用，做出能用的功能 |
+| 机器学习工程师 | 模型本身：训练、调优、数据与效果 |
+| AI 解决方案架构师 | **决定系统怎样组成、为何这样选、风险由谁承担** |
+| 产品 / 业务角色 | 问题定义与优先级：先解决什么、为谁解决 |
+
+架构师的交付物不只是代码，而是一份**各方共同认可的设计**，加上**写下来的理由记录**。工作中很大一块，是和人讨论、澄清约束、消除歧义，让相关方对同一个方案达成一致。
+
+<div className="seh-keyline">
+工程师留下代码，架构师留下设计决定——和写下来的理由。
+</div>
+
+## 为什么 2027 年值得进入
+
+- **考试方向在变。** AWS 于 2026 年 11 月更新相关专业架构师考试，新要求加入 **11 项**生成式 AI / 智能体能力。
+- **企业开始认真算账。** KPMG 2026 年数据：**49%** 受访领导者曾因成本相对价值过高，削减、推迟或暂停 AI 智能体项目——能设计更便宜方案的人更值钱。
+- **招聘需求有据可查。** 看职位里反复出现的技能，而不是听传闻。
+
+Axial Search 统计了 36,909 条美国职位。要求里出现的频率大致是：云约 64%，AI 模型约 44%，Python 约 43%，监控约 41%，搜索 / RAG 约 29%，明确写 AWS 认证仅约 2.3%。
+
+<div className="read-bars" role="img" aria-label="横向条形图：云约 64%、AI 模型约 44%、Python 约 43%、监控约 41%、搜索与 RAG 约 29%、明确写 AWS 认证仅约 2.3%">
+  <div className="read-bar"><span>云</span><span className="read-track"><span className="read-fill" style={{width: "64%"}}></span></span><b>约 64%</b></div>
+  <div className="read-bar"><span>AI 模型</span><span className="read-track"><span className="read-fill" style={{width: "44%"}}></span></span><b>约 44%</b></div>
+  <div className="read-bar"><span>Python</span><span className="read-track"><span className="read-fill" style={{width: "43%"}}></span></span><b>约 43%</b></div>
+  <div className="read-bar"><span>监控</span><span className="read-track"><span className="read-fill" style={{width: "41%"}}></span></span><b>约 41%</b></div>
+  <div className="read-bar"><span>搜索 / RAG</span><span className="read-track"><span className="read-fill" style={{width: "29%"}}></span></span><b>约 29%</b></div>
+  <div className="read-bar"><span>AWS 认证</span><span className="read-track"><span className="read-fill read-faint" style={{width: "2.3%"}}></span></span><b>约 2.3%</b></div>
+</div>
+
+证书很少被直接写进职位要求，但备考学到的知识有用。市场反复要的，是**云、模型应用、Python、可观测性与检索**。
+
+## 先学好一朵云
+
+**只选一家，深入下去**，不要几家都浅尝辄止。要理解的是计算、存储、网络、身份与权限、托管 AI 服务，以及它们如何组合成一个**真正能运行的系统**。
+
+<div className="read-flow" role="img" aria-label="流程图：用户请求进入应用与 AI 服务，再连接数据与外部服务">
+  <div className="read-node">用户请求</div>
+  <div className="read-node read-soft">应用与 AI 服务<span>计算 · 身份权限 · 托管模型</span></div>
+  <div className="read-node read-deep">数据与外部服务<span>存储 · 网络 · 第三方接口</span></div>
+</div>
+
+<div className="seh-keyline">
+先能把系统真正部署、保护、观察起来，再谈高级架构——知道服务名，不等于会做设计。
+</div>
+
+## 掌握系统构件
+
+逐个弄清每件构件解决什么问题：**API、队列、数据库、缓存、对象存储、向量检索、模型调用**。再掌握几组基本选择：同步还是异步、状态放在哪里、失败后如何重试。
+
+<div className="read-flow" role="img" aria-label="构件连接流程图：请求经 API 进入，同步路径查缓存与数据库，异步任务进队列，检索与模型调用在侧">
+  <div className="read-node">请求 → API<span>入口与契约</span></div>
+  <div className="read-node read-soft">缓存 / 数据库 / 对象存储<span>状态各归其位</span></div>
+  <div className="read-node read-soft">队列<span>异步任务，失败可重试</span></div>
+  <div className="read-node read-deep">向量检索 + 模型调用<span>需要时才请 AI 出场</span></div>
+</div>
+
+先分清**职责边界**，再谈替换哪家厂商。核心能力是能解释**为什么这个构件在这里、状态归谁管、失败时怎么办**——而不是背一份产品清单。
+
+## 用一个完整系统练设计
+
+贯穿案例是一条**退款处理路径**。练习的第一步不是画模型调用，而是先把**整条业务流程**画出来：谁提交、依据什么判断、谁批准、钱怎么退、事后如何追溯。
+
+<div className="read-flow" role="img" aria-label="退款流程图：客户提交诉求，系统读取理解消息，查询订单与政策依据，判断是否符合规则，必要时转人工批准，执行退款，通知客户并保留日志">
+  <div className="read-node">客户提交退款诉求</div>
+  <div className="read-node read-soft">系统读取并理解消息<span>AI 最有价值的一步</span></div>
+  <div className="read-node">查询订单与政策依据</div>
+  <div className="read-node read-decide">符合退款规则？</div>
+  <div className="read-node">必要时转人工批准</div>
+  <div className="read-node read-deep">执行退款 → 通知客户<span>全程留日志，可追溯</span></div>
+</div>
+
+这条路径里，AI 最有价值的环节是**读懂非结构化的客户消息**——人话千变万化，正是确定性代码不擅长、模型擅长的事。**金额、资格、支付**这类关键动作，由规则、校验与人工闸门控制。模型可以建议，不能越过财务与权限的控制直接动手。
+
+<div className="seh-keyline">
+先画业务路径和责任边界，再决定哪里需要 AI。
+</div>
+
+## 限制与护栏
+
+让系统在异常情况下仍然可控：**速率、并发、超时、重试、令牌与预算上限、输入输出检查、权限范围**，每一项都要事先定好。
+
+- **速率 / 并发**：防打爆下游与账单。超限时排队、**降级**或拒绝。
+- **超时 / 重试**：防无限等待与重试风暴。上限内重试，之后**转人工**。
+- **令牌 / 预算**：成本有天花板。触顶即停并告警。
+- **输入 / 输出检查**：拦住越界内容与动作。拦截并记录**审计**日志。
+- **权限范围**：最小权限，防误操作。越权请求直接拒绝。
+
+<div className="seh-keyline">
+没有上限的智能体不是架构，只是风险敞口。
+</div>
+
+## 测试与评估
+
+准备一套**有代表性的案例集**，持续地测，而不是上线前演示一次。换模型、改提示、调检索，每次都要**回归比较**，确认没有悄悄变差。
+
+| 指标 | 看什么 |
+| --- | --- |
+| 正确性 | 答案与动作是否做对 |
+| 拒答 / 转人工 | 该停时停、不该停时不停 |
+| 延迟 | 用户等得起吗 |
+| 单次任务成本 | 每个完成任务花多少钱 |
+
+关键不是单次演示成功，而是能**重复地证明改进真实存在**，且其他指标没有被悄悄牺牲。
+
+<div className="seh-keyline">
+演示证明曾经成功，评估证明通常可靠。
+</div>
+
+## 把成本算清楚
+
+别只看模型单价。把**模型调用、令牌、基础设施、存储、检索、人工**全部拆开，换算到**单次请求、单个完成任务**的成本上，账才算得明白。
+
+| 成本项 | 怎么压 |
+| --- | --- |
+| 模型调用 | **模型分级路由**：简单任务用小模型 |
+| 令牌 | 减少无效上下文，只喂需要的 |
+| 重复请求 | **缓存**常见结果 |
+| 批量任务 | **批处理**，不必实时就别实时 |
+| 大模型 | 必要时才用，默认不用 |
+
+呼应前面那个 **49%**：你的价值之一，是在效果可接受时把总成本降下来，并能向业务**解释清这笔取舍**。
+
+## 为糟糕的一天做设计
+
+先枚举会坏什么：**模型不可用、输出错误、重复执行、外部支付失败、数据过期、权限误配**。每一种，都要预先想好应对。
+
+<div className="read-flow" role="img" aria-label="故障处理流程：检测异常，幂等重试防重复，切换备用路径，人工接管，事后追溯">
+  <div className="read-node">检测到异常</div>
+  <div className="read-node read-soft">幂等重试 · 防重复执行<span>退款不能因重试退两次</span></div>
+  <div className="read-node read-soft">备用路径 / 降级</div>
+  <div className="read-node read-deep">人工接管 → 事后追溯</div>
+</div>
+
+<div className="seh-keyline">
+先想清失败时如何停、如何退、如何让人接手，再谈正常路径多聪明。经验的价值，在于见过并预防过失败。
+</div>
+
+## 讲清并捍卫你的设计
+
+向客户或面试官呈现时，备齐三样东西：**一张图、一份简短的决策记录、一段取舍说明**。内容覆盖六件事：
+
+- **问题**是什么，**约束**有哪些
+- 考虑过哪些**候选方案**
+- 为什么**选了这一个**
+- **成本与风险**各是多少
+- 还有哪些**未决事项**
+
+顺序也很重要：**先问清客户的问题，再给方案**。表达不是包装，它本身就是架构工作的一部分——方案再好，讲不清、守不住，就落不了地。
+
+<div className="seh-keyline">
+不要一上来抛方案；先把问题问清楚。
+</div>
+
+## 四个可展示的项目
+
+用四个递进的项目把前面的阶段串起来，每个都留齐四样材料：**架构图、评估结果、成本估算、故障处理说明**。
+
+1. **退款 / 客服流程**就是前面那条路径，做成可演示的完整系统。
+2. **带检索的知识问答**练向量检索、引用依据与答不上来时怎么办。
+3. **文档处理**练非结构化输入的读取、校验与人工复核。
+4. **内部业务助手**练权限边界、审计与成本上限。
+
+要点是每个项目都**经得起追问**：为什么这样设计、测过什么、花多少钱、坏了怎么办——四问都有答案，项目才算数。
+
+## 谁会被录用
+
+先说实话：这通常**不是第一份工作**。36,909 条美国职位里，典型要求约 **7 年**经验，连初级也常要 **5 年**——见过故障的人，才更会为故障做计划。
+
+后端、云、数据工程师离这个岗位最近；刚入行的话，先进这些岗位，在真实系统里练架构思维。雇主结构上，约**四分之一**职位在 IT 服务公司，咨询及其他专业服务占比接近，近**一半**来自 10,000 人以上的大公司。
+
+| 级别 | 中位基本工资 |
+| --- | --- |
+| 初级 | \$162,000 |
+| 高级 | \$182,000 |
+| 首席 / Principal | \$210,000 |
+| 全部 | \$189,000 |
+
+上表是美国职位中位基本工资，仅统计披露薪酬的职位。招聘自 8 月高峰后有所放缓——行情越紧，**能拿得出手的作品**越重要。
+
+## 已有软件经验者的六个月计划
+
+六个月替代不了七年经验，但足够产出**四个能讲清楚的项目**。各阶段前后承接，尽量保持顺序。
+
+| 月份 | 做什么 |
+| --- | --- |
+| 第 1 月 | 选一朵云，完成阶段 1–2 |
+| 第 2 月 | 阶段 3：退款路径完整系统 |
+| 第 3 月 | 阶段 4–5：限制护栏与测试评估 |
+| 第 4 月 | 阶段 6–7：成本与故障处理 |
+| 第 5 月 | 完成其余三个项目 |
+| 第 6 月 | 阶段 8：每周呈现一个设计 |
+
+最后一月专练呈现：Databricks 2025 年面向解决方案架构师的指南，最后一步正是**向虚构客户做一小时方案陈述**。找个爱挑刺的朋友陪练——先问清问题，再给方案。
+
+<div className="seh-keyline">
+每个阶段都追问：AI 在哪里帮助最大？退款图里的答案是读懂消息——普通代码难以做好的那一步。
+</div>
+
+## 参考
+
+本文按原工作簿的内容顺序概括转述，英文仅保留标题与必要术语。
+
+- 中文凝练版：[AI 解决方案架构师工作簿](https://muse.ai/s/ai-jie-jue-fang-an-jia-gou-9a16767b-xqh722k6q4ps/DoGFL9UIu7XfbNCr-MbPVhblAdQxnXGGQNc7Ol6bTjc)
+- 原帖：Vineer（@vineerpasam），[How to become an AI Solutions Architect in 2027](https://x.com/vineerpasam/status/2136070627476078688)，2026-12-24
