@@ -30,7 +30,8 @@ Pushes to `main` run [.github/workflows/deploy-pages.yml](.github/workflows/depl
 
 1. `mint export` to static HTML
 2. Pagefind indexes the export (client-side search; Mintlify cloud search is unavailable on static GitHub Pages)
-3. Publish to [`kongds1999/kongds1999.github.io`](https://github.com/kongds1999/kongds1999.github.io) at https://kongds1999.github.io/
+3. Client-side navigation revalidates `?_mint_nav=1` HTML, so a refresh and a later in-app visit do not disagree while GitHub Pages is still caching the previous deploy
+4. Publish to [`kongds1999/kongds1999.github.io`](https://github.com/kongds1999/kongds1999.github.io) at https://kongds1999.github.io/
 
 Deploy uses an SSH write deploy key stored as the `PAGES_DEPLOY_KEY` Actions secret (no personal access token). You can also run the workflow manually via **Actions → Deploy Pages → Run workflow**.
 

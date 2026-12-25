@@ -44,6 +44,7 @@ jobs:
           python3 scripts/inject-pagefind.py site
           python3 scripts/export-markdown.py site
           python3 scripts/fix-index-routes.py site
+          python3 scripts/inject-nav-revalidate.py site
 
       - name: Build search index
         run: npx -y pagefind --site site
