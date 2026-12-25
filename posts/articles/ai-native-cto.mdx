@@ -1,0 +1,255 @@
+---
+title: "如何在 2027 年成为 AI 原生 CTO"
+sidebarTitle: "AI 原生 CTO"
+description: "一份面向旧代码库与董事会的 90 天计划：把 AI 当作能交付、能测量、能交代的系统，而不是一次工具采购。"
+date: 2026-12-25
+---
+
+<Note>
+成功的 CTO 把 AI 当作一套交付系统来经营，而不是一次工具采购。
+</Note>
+
+这是 Mark Ajzenstadt（@mardehaym）2026-12-23 工作簿的中文凝练版。原文按 8 页顺序讲九个步骤：如何测量、如何管控、如何向董事会展示结果。每一步都以一条规则收尾。完整原文见文末。
+
+<div className="cto-book">
+  <div className="cto-pager" role="navigation" aria-label="页码导航">
+    <a href="#cto-p1">封面</a>
+    <a href="#cto-p2">步骤 1–2</a>
+    <a href="#cto-p3">步骤 3</a>
+    <a href="#cto-p4">步骤 4</a>
+    <a href="#cto-p5">步骤 5–6</a>
+    <a href="#cto-p6">步骤 7–8</a>
+    <a href="#cto-p7">步骤 9</a>
+    <a href="#cto-p8">结尾</a>
+  </div>
+
+  <section className="cto-page" id="cto-p1">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>01 / 08</span></div>
+    <p className="cto-kicker">2027 版工作簿</p>
+    <p className="cto-title">如何在 2027 年成为 AI 原生 CTO</p>
+    <p className="cto-en">How to become an AI-native CTO in 2027</p>
+    <div className="cto-wave">
+      <img src="/images/posts/ai-native-cto/wave-light.svg" alt="" />
+    </div>
+    <p className="cto-lead">一份面向<strong>旧代码库</strong>与<strong>董事会</strong>的 90 天计划：不谈工具清单，只谈怎么把 AI 变成一套能交付、能测量、能交代的系统。</p>
+    <p className="cto-byline">MARK AJZENSTADT（@mardehaym）· 2026-12-23 · <a href="https://x.com/mardehaym/status/2135740002227429766">原文见原帖 ↗</a></p>
+    <div className="cto-two">
+      <div>
+        <p className="cto-colhead cto-pain">常见困境</p>
+        <ul className="cto-warns">
+          <li>董事会追问：AI 投入的回报到底在哪？</li>
+          <li>许可证买了一堆，发布节奏却没变。</li>
+          <li>高级工程师被 AI 生成的 PR 淹没，评审成了新瓶颈。</li>
+        </ul>
+        <p className="cto-punch">工具到位了，交付没有变快——问题不在工具。</p>
+      </div>
+      <div>
+        <p className="cto-colhead cto-claim">本工作簿的主张</p>
+        <p>成功的 CTO 把 AI 当作<strong>一套交付系统</strong>来经营，而不是一次工具采购。</p>
+        <p>接下来的九个步骤讲清三件事：如何<strong>测量</strong>、如何<strong>管控</strong>、如何<strong>向董事会展示结果</strong>。每一步都以一条规则收尾——记住规则，就记住了做法。</p>
+      </div>
+    </div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>向后翻页 →</span></div>
+  </section>
+
+  <section className="cto-page" id="cto-p2">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>02 / 08</span></div>
+    <p className="cto-step">步骤 1</p>
+    <h2>停止追逐工具，改为购买可衡量的结果</h2>
+    <p>按席位、按演示效果采购，是最常见的浪费：<strong>许可证数量不等于交付</strong>。买之前先回答三个问题——要改变的<strong>一个业务结果</strong>是什么、<strong>一个负责人</strong>是谁、<strong>一个截止日期</strong>是哪天。答不上来，这笔采购就还没准备好。</p>
+    <div className="cto-rule"><span>规则</span><p>没有结果指标，就不续约。</p></div>
+    <div className="cto-splitline"></div>
+    <p className="cto-step">步骤 2</p>
+    <h2>先建立基线，再引入更多 AI</h2>
+    <p>在扩大 AI 使用之前，先把现状量下来：<strong>交付周期、变更失败率、评审等待时间、缺陷逃逸、每位工程师成本</strong>。没有基线，之后任何「变快了」都只是感觉，无法向董事会证明改善真实发生过。</p>
+    <div className="cto-rule"><span>规则</span><p>先测量，再扩张。</p></div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>向后翻页 →</span></div>
+  </section>
+
+  <section className="cto-page" id="cto-p3">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>03 / 08</span></div>
+    <div className="cto-split">
+      <div>
+        <p className="cto-step">步骤 3</p>
+        <h2>让旧代码能被 AI 理解</h2>
+        <p>AI 会模仿它能看到的模式。面对一个十年没文档的代码库，它无从模仿，只能<strong>编造通用模式</strong>来填空——写出来的代码看着合理，却不合这个系统的规矩。</p>
+        <p>做法是扫描仓库，在代码旁边提交<strong>纯 Markdown 地图</strong>：架构图、各模块的承诺与边界、数据流、业务术语的含义。让 AI 在动手前，先读懂这块地盘。</p>
+        <div className="cto-rule"><span>规则</span><p>若只有一个高级工程师知道如何安全改某个模块，AI 就会把它改坏——先写下来。</p></div>
+      </div>
+      <div className="cto-rail">
+        <div className="cto-flow" role="img" aria-label="流程图：旧仓库经仓库扫描生成代码的 Markdown 地图，形成 AI 工具共享规则，最终成为 AI 就绪仓库">
+          <div className="cto-box">旧仓库<small>十年积累，文档缺失</small></div>
+          <div className="cto-arrow"></div>
+          <div className="cto-box">仓库扫描<small>摸清结构与依赖</small></div>
+          <div className="cto-arrow"></div>
+          <div className="cto-box cto-soft">代码的 Markdown 地图<small>架构 · 边界 · 数据流 · 术语</small></div>
+          <div className="cto-arrow"></div>
+          <div className="cto-box cto-soft">AI 工具共享规则<small>所有工具读同一份地图</small></div>
+          <div className="cto-arrow"></div>
+          <div className="cto-box cto-deep">AI 就绪仓库<small>AI 按你的规矩写代码</small></div>
+        </div>
+        <h3>建议从一个核心仓库开始</h3>
+        <p>地图必须<strong>与代码在同一个 PR 里更新</strong>。一份六个月没更新的地图，会同时误导 AI <strong>和</strong>新员工——比没有地图更危险，因为它看起来可信。</p>
+      </div>
+    </div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>向后翻页 →</span></div>
+  </section>
+
+  <section className="cto-page" id="cto-p4">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>04 / 08</span></div>
+    <div className="cto-split">
+      <div>
+        <p className="cto-step">步骤 4</p>
+        <h2>在放量前，先修复评审</h2>
+        <p>AI 写代码的速度已经超过团队阅读的速度，瓶颈于是转移到<strong>最贵的高级工程师队列</strong>上。放量之前，先把评审这条流水线修好：</p>
+        <ul>
+          <li>每个 PR 控制在<strong>约 300 行以内</strong>，大到读不完的变更直接拆分。</li>
+          <li>机器先查<strong>接口契约、数据库迁移、架构边界</strong>，人不做机器能做的检查。</li>
+          <li>用<strong>变异测试</strong>验证测试真的能发现错误，而不是只刷覆盖率。</li>
+          <li>每个变更写明<strong>原因与回滚方式</strong>，评审者不用猜。</li>
+        </ul>
+        <div className="cto-rule"><span>规则</span><p>高级工程师只评审已通过自动化检查的变更。</p></div>
+      </div>
+      <div className="cto-rail">
+        <div className="cto-flow" role="img" aria-label="流程图：PR 创建后先判断是否低于行数上限，再过自动化检查，最后才由高级工程师评审">
+          <div className="cto-box">PR 创建</div>
+          <div className="cto-arrow"></div>
+          <div className="cto-box cto-decide">低于约 300 行上限？<small>超限先拆分，再提交</small></div>
+          <div className="cto-arrow"><span className="cto-yes">是 ↓</span></div>
+          <div className="cto-box cto-soft">自动化检查<small>契约 · 迁移 · 边界 · 变异测试</small></div>
+          <div className="cto-arrow"></div>
+          <div className="cto-box cto-deep">高级工程师评审<small>人最后介入，只看判断题</small></div>
+        </div>
+      </div>
+    </div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>向后翻页 →</span></div>
+  </section>
+
+  <section className="cto-page" id="cto-p5">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>05 / 08</span></div>
+    <p className="cto-step">步骤 5</p>
+    <h2>划定安全区</h2>
+    <p>用 <strong>CODEOWNERS</strong> 把代码库分层，AI 的自由度随风险递减：</p>
+    <div className="cto-tiers">
+      <div className="cto-tier cto-open"><span>开放区</span><p><strong>界面、测试、内部工具</strong>——AI 可较自由地修改，自动化检查兜底。</p></div>
+      <div className="cto-tier cto-guard"><span>把关区</span><p><strong>接口与数据层</strong>——AI 可以提议，但必须有高级工程师把关。</p></div>
+      <div className="cto-tier cto-closed"><span>禁区</span><p><strong>登录、支付、患者等敏感区</strong>——不许 AI 自主修改。密钥与密码永不进提示词、不进仓库。</p></div>
+    </div>
+    <div className="cto-rule"><span>规则</span><p>无法审计的区域，关闭 AI 访问。</p></div>
+    <div className="cto-splitline"></div>
+    <p className="cto-step">步骤 6</p>
+    <h2>给智能体设每日成本上限</h2>
+    <p>一个失控的循环，<strong>90 分钟烧掉 1,382.59 美元</strong>——没有上限的智能体，就是一张没有额度的信用卡。所有调用统一走网关：<strong>预算上限、超额告警、紧急停止开关</strong>，三件套缺一不可。</p>
+    <div className="cto-chart">
+      <h3>失控循环的成本陡增（示意）</h3>
+      <p className="cto-cap">90 分钟内累计消耗，终点为原文数字</p>
+      <div className="cto-bars" role="img" aria-label="柱状图示意：成本随时间陡峭上升，90 分钟累计达 1,382.59 美元">
+        <div className="cto-bar cto-h6"></div>
+        <div className="cto-bar cto-h9"></div>
+        <div className="cto-bar cto-h13"></div>
+        <div className="cto-bar cto-h18"></div>
+        <div className="cto-bar cto-h25"></div>
+        <div className="cto-bar cto-h34"></div>
+        <div className="cto-bar cto-hot cto-h46"></div>
+        <div className="cto-bar cto-hot cto-h60"></div>
+        <div className="cto-bar cto-hot cto-h78"></div>
+        <div className="cto-bar cto-peak cto-h100"></div>
+      </div>
+      <div className="cto-axis"><span>0 分钟</span><span>90 分钟</span></div>
+      <p className="cto-peaknote">累计 <strong>$1,382.59</strong>，且无人察觉，直到账单到达。</p>
+    </div>
+    <div className="cto-rule"><span>规则</span><p>没有成本上限，就不要上线智能体。</p></div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>向后翻页 →</span></div>
+  </section>
+
+  <section className="cto-page" id="cto-p6">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>06 / 08</span></div>
+    <p className="cto-step">步骤 7</p>
+    <h2>向董事会汇报结果，而非活动量</h2>
+    <table className="cto-table">
+      <caption>汇报口径换一张表</caption>
+      <thead>
+        <tr><th className="cto-stop">停止汇报</th><th className="cto-go">改为展示</th></tr>
+      </thead>
+      <tbody>
+        <tr><td className="cto-stop">买了多少许可证</td><td className="cto-go">交付周期与基线相比的变化</td></tr>
+        <tr><td className="cto-stop">写了多少提示词</td><td className="cto-go">缺陷与变更失败率的走势</td></tr>
+        <tr><td className="cto-stop">工具使用率有多高</td><td className="cto-go">成本，以及收入或客户结果</td></tr>
+      </tbody>
+    </table>
+    <div className="cto-rule"><span>规则</span><p>每个 AI 支出，都对应下一项交付成果与基线变化。</p></div>
+    <div className="cto-splitline"></div>
+    <p className="cto-step">步骤 8</p>
+    <h2>重塑岗位，而不是扩招</h2>
+    <table className="cto-table">
+      <caption>工程师的角色重心</caption>
+      <thead>
+        <tr><th className="cto-stop">过去</th><th className="cto-go">2027</th></tr>
+      </thead>
+      <tbody>
+        <tr><td className="cto-stop">亲自写大量代码</td><td className="cto-go">定义问题、拆解任务</td></tr>
+        <tr><td className="cto-stop">靠人肉检查兜底质量</td><td className="cto-go">评审机器产出、维护系统边界</td></tr>
+      </tbody>
+    </table>
+    <p>招聘也随之改变：面试时让候选人<strong>借助 AI 定位并修复一个真实缺陷</strong>，并解释自己的取舍——考的不是手速，而是判断力。</p>
+    <div className="cto-rule"><span>规则</span><p>不要靠扩招解决评审队列。</p></div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>向后翻页 →</span></div>
+  </section>
+
+  <section className="cto-page" id="cto-p7">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>07 / 08</span></div>
+    <p className="cto-step">步骤 9</p>
+    <h2>90 天落地计划</h2>
+    <p>把前八步排进一个季度，每月一个主题、每阶段有明确交付物与负责人。</p>
+    <div className="cto-timeline">
+      <div className="cto-phase">
+        <span className="cto-when">第 1 个月</span>
+        <h3>建基线，选一个核心仓库</h3>
+        <ul>
+          <li>量下交付周期、失败率、评审等待、缺陷逃逸、单人成本。</li>
+          <li>选定一个核心仓库，完成它的 Markdown 代码地图。</li>
+        </ul>
+        <p className="cto-owner">交付物：基线数据 + 代码地图　·　负责人：<strong>工程负责人牵头</strong></p>
+      </div>
+      <div className="cto-phase">
+        <span className="cto-when">第 2 个月</span>
+        <h3>上线门禁与护栏</h3>
+        <ul>
+          <li>评审门禁生效：行数上限、自动化检查先行。</li>
+          <li>安全区分层落地，智能体成本上限与告警上线。</li>
+        </ul>
+        <p className="cto-owner">交付物：评审流水线 + 安全区 + 成本上限　·　负责人：<strong>平台与高级工程师</strong></p>
+      </div>
+      <div className="cto-phase">
+        <span className="cto-when">第 3 个月</span>
+        <h3>扩到更多团队，向董事会汇报</h3>
+        <ul>
+          <li>把跑通的做法推广到更多团队。</li>
+          <li>向董事会展示与基线对比的结果，而非活动量。</li>
+        </ul>
+        <p className="cto-owner">交付物：推广清单 + 董事会汇报　·　负责人：<strong>CTO 本人</strong></p>
+      </div>
+    </div>
+    <div className="cto-rule"><span>规则</span><p>90 天后用数据决定扩张、修正或停止，不凭热情继续投入。</p></div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>向后翻页 →</span></div>
+  </section>
+
+  <section className="cto-page cto-closing" id="cto-p8">
+    <div className="cto-mast"><span>AI 原生 CTO 工作簿</span><span className="cto-mid">2027 版</span><span>08 / 08</span></div>
+    <h2>AI 原生 CTO 的工作不是买更多工具，而是建立一套<span className="cto-hl">可测量、可审计、可控成本</span>的交付系统。</h2>
+    <p>从这周开始：选一个业务结果、量下基线、给一个核心仓库画地图。90 天后，让数据替你向董事会说话。</p>
+    <div className="cto-cta">
+      <a href="https://x.com/mardehaym/status/2135740002227429766">读原帖全文 ↗</a>
+      <span>Mark Ajzenstadt（@mardehaym）· 2026-12-23</span>
+    </div>
+    <div className="cto-brand">Limestone Digital</div>
+    <div className="cto-foot"><span>Limestone Digital</span><span>完</span></div>
+  </section>
+</div>
+
+## 参考
+
+本页按原工作簿 8 页顺序与版式概括转述，英文仅保留标题与必要术语。
+
+- 中文凝练版：[AI 原生 CTO 工作簿](https://muse.ai/s/ai-yuan-sheng-cto-gong-zuo-bo-f670b9cc-xhd7228yxdswxf/oMYqEPtV7CAxL-cBhCDDQYUjLZnjEThuYji6Ea98WIs)
+- 原帖：Mark Ajzenstadt（@mardehaym），[How to become an AI-native CTO in 2027](https://x.com/mardehaym/status/2135740002227429766)，2026-12-23
