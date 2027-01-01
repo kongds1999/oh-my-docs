@@ -532,3 +532,89 @@ html.dark #content-area .seh-on-dark {
     font-size: 13px;
   }
 }
+
+/* Lease / fencing token article: pause cards and comparison cards */
+#content-area .read-pause {
+  background: var(--seh-accent-soft);
+  border: 1px solid var(--seh-accent);
+  border-radius: 14px;
+  padding: 14px 20px 6px;
+  margin: 1.6rem 0;
+}
+
+#content-area .read-pause-tag {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--seh-accent);
+}
+
+#content-area .read-pause p {
+  font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--seh-ink);
+  margin: 6px 0 10px;
+}
+
+#content-area .read-compare {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 1.25rem 0;
+}
+
+#content-area .read-compare.read-three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+#content-area .read-side {
+  background: var(--seh-surface);
+  border: 1px solid var(--seh-line);
+  border-top: 3px solid var(--seh-line2);
+  border-radius: 14px;
+  box-shadow: var(--seh-shadow);
+  padding: 14px 18px 6px;
+}
+
+#content-area .read-side-a { border-top-color: var(--seh-accent); }
+#content-area .read-side-b { border-top-color: var(--seh-blue); }
+#content-area .read-side-c { border-top-color: var(--seh-green); }
+
+#content-area .read-side-tag {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--seh-muted);
+}
+
+#content-area .read-side-name {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--seh-ink);
+  margin-top: 2px;
+}
+
+#content-area .read-side p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--seh-muted);
+  margin: 8px 0 10px;
+}
+
+#content-area .read-side p b {
+  color: var(--seh-ink);
+}
+
+#content-area .read-side-name:last-child {
+  padding-bottom: 10px;
+}
+
+@media (max-width: 720px) {
+  #content-area .read-compare,
+  #content-area .read-compare.read-three {
+    grid-template-columns: 1fr;
+  }
+}

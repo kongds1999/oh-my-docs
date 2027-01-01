@@ -1,0 +1,196 @@
+---
+title: 租约过期之后，旧的执行者为什么还能改状态
+sidebarTitle: 租约过期与 fencing token
+description: 从分布式租约、进程停顿讲到 fencing token，再对照幂等键、Raft 任期号与门禁换卡：为什么不能靠「写入前再检查一次」，防护又该放在哪一侧。
+date: 2027-01-01
+---
+
+<Note>
+租约过期，只说明调度器**猜**旧执行者该停了；真正拦住它的，是被写入的那一侧认得「这是第几代」。
+</Note>
+
+先从一个判断出发：**一次工具调用超时，不等于它没有执行。** 所以同一次调用要不要重试，要靠幂等键这类机制来兜底。
+
+今天看另一个同样由超时引起、却**不是同一件事**的问题：不是「同一次调用要不要重试」，而是「旧执行者已经被换下，它还能不能继续改状态」。这两个问题常被混在一起，但回答它们的工具不同，文末会把两者并排放在一起对照。
+
+文中的分析沿用 Martin Kleppmann 2016 年的文章 [How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)，以及 Diego Ongaro 和 John Ousterhout 的 Raft 论文。英文引文均为原文，门禁的比喻、cloud agent backend 的对应关系是为帮助理解所作的转述。
+
+## 调度器凭什么认为旧 worker 不能再写了
+
+你做 cloud agent backend 时，一个 run 通常不会永远绑在同一个进程上。worker 会挂，sandbox 会停，调度器会把这个 run 交给另一个 worker 接着做。
+
+调度器凭什么认为原来的 worker 已经不能再写了？它通常只能靠一件事：**租约或心跳超时了**。而超时，仍然只是猜测。
+
+## 两个都自以为合法的执行者
+
+设想一次 agent run。worker A 拿到这个 run 的租约，在 sandbox 里执行，并把会话状态写回你自己的存储。租约必须有期限，否则 A 真的崩溃以后，这个 run 会一直没人接手。
+
+然后 A 并没有崩溃。它只是停住了：一次很长的 stop-the-world GC，一次缺页之后从磁盘加载，或者宿主机把 CPU 让给了别的进程。Martin Kleppmann 在 2016 年的文章里写过，这类停顿可以长过租约本身。他还提到另一种同样危险的情况：进程已经发出写请求，但请求在网络里被延迟，等它到达存储时，租约早已过期。他举的一次 GitHub 事故里，数据包曾在网络中延迟大约 90 秒。
+
+于是调度器看到心跳断了，把租约交给 worker B。B 从检查点恢复，继续跑，并写入新的状态。过一会儿，A 醒过来。它不知道自己已经被替换，仍按「我是这个 run 的执行者」把旧状态写回去。
+
+<div className="seh-fig">
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/lease-fencing/01-stale-write-light.svg" alt="时序图：A 持有租约后停顿，租约过期，B 接管并写入新状态，A 醒来后把旧状态写回，覆盖了 B 的新状态" />
+  <img className="seh-on-dark" src="/images/posts/lease-fencing/01-stale-write-dark.svg" alt="" />
+</span>
+<p className="seh-caption">图 1（动画，循环播放）：①调度器把租约交给 A；②A 停顿；③租约过期；④B 接管；⑤B 写入新状态；⑥A 醒来，迟到的旧写入把新状态覆盖了。</p>
+</div>
+
+结果不是「同一次操作被执行了两次」这么简单。而是**两个都自以为合法的执行者，先后改了同一份状态，后到的那个可能是更旧的那个。**
+
+<div className="seh-keyline">
+超时只是猜测：它不能证明旧执行者已经停下，只能说明调度器决定不再等它。
+</div>
+
+## 先停一下：写入前再检查一次，能补上吗
+
+<div className="read-pause">
+  <div className="read-pause-tag">先停一下</div>
+  <p>如果让 A 在写回之前再检查一次「我的租约现在还有效吗」，这个洞能补上吗？想一想检查和真正写入之间，还隔着什么。</p>
+</div>
+
+<AccordionGroup>
+  <Accordion title="想好了再展开：Kleppmann 的判断">
+    Kleppmann 的判断是，**不能靠在写入前再检查一次租约来修好。** 停顿可以发生在任何时刻，包括最不巧的那一刻：检查已经通过，写入还没发出去。检查看到租约有效，随后进程停住，租约过期，别人接手并写入，然后旧进程恢复，把已经过时的写入送出去。
+
+    <div className="seh-fig">
+    <span className="seh-swap">
+      <img className="seh-on-light" src="/images/posts/lease-fencing/02-check-gap-light.svg" alt="示意图：A 检查租约有效之后、写入发出之前，停顿期间租约过期，B 接手并写入，检查的结论已经过时" />
+      <img className="seh-on-dark" src="/images/posts/lease-fencing/02-check-gap-dark.svg" alt="" />
+    </span>
+    <p className="seh-caption">图 2（动画）：检查通过，和写入真正落笔，是两个时刻。中间那段空白里，什么都可能发生。</p>
+    </div>
+
+    所以问题不在于 A 有没有尽力确认自己还持有锁，而在于**确认发生在 A 这一侧，真正决定状态的却是存储那一侧。** A 无法保证，从它确认到存储落笔之间，这个 run 没有换主人。
+  </Accordion>
+</AccordionGroup>
+
+## 让存储来拒绝：fencing token
+
+他给出的修法，是让每一次写入都带上 fencing token。原文是：
+
+> a fencing token is simply a number that increases (e.g. incremented by the lock service) every time a client acquires the lock.
+
+他用的例子是：Client 1 拿到租约，得到 token 33，随后长时间停顿，租约过期。Client 2 拿到租约，得到 token 34。Client 2 先把带 34 的写入送到存储。后来 Client 1 恢复，送出带 33 的写入。存储记得自己已经处理过更大的 token 34，于是拒绝 33。
+
+<div className="seh-fig">
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/lease-fencing/03-fencing-token-light.svg" alt="时序图：锁服务给 Client 1 发 token 33，给 Client 2 发 token 34；存储先接受带 34 的写入，再拒绝迟到的带 33 的写入" />
+  <img className="seh-on-dark" src="/images/posts/lease-fencing/03-fencing-token-dark.svg" alt="" />
+</span>
+<p className="seh-caption">图 3（动画，按 Kleppmann 的例子重绘）：存储记着见过的最大 token，33 比 34 小，写入被拒绝。</p>
+</div>
+
+关键不在这个数字本身，而在**谁来检查它**。原文接着说：
+
+> this requires the storage server to take an active role in checking tokens, and rejecting any writes on which the token has gone backwards.
+
+锁服务发出递增的 token，只完成了一半。如果存储照单全收，旧 token 仍然能写进去。**防护必须设在被写入的资源上。**
+
+放到 agent backend 里，可以这样对应：每次把一个 run 交给新的 worker，就给这次接管一个更大的世代号。worker 写会话状态、写检查点、更新 run 的归属时，都带上自己拿到的世代号。存储拒绝比它已见过的最大世代号更小的写入。旧 worker 迟到的写入会被挡下，而不是覆盖新 worker 的结果。
+
+```text
+写入(run_id, 世代号, 内容):
+  若 世代号 < 该 run 已见过的最大世代号：拒绝
+  否则：记下世代号，并落笔
+  （比较与落笔必须在存储内部一次完成，
+  　不能留给调用方分两步做）
+```
+
+<div className="seh-keyline">
+防护必须设在被写入的资源上：锁服务发号只是一半，存储拒绝倒退才是另一半。
+</div>
+
+## 它和幂等键，回答的是两个问题
+
+这和幂等键回答的不是同一个问题。
+
+<div className="read-compare">
+  <div className="read-side read-side-b">
+    <div className="read-side-tag">幂等键 · Idempotency Key</div>
+    <div className="read-side-name">是不是同一次意图？</div>
+    <p><b>问：</b>这次请求，是不是同一次意图的再次到达？</p>
+    <p><b>用来：</b>识别重复。</p>
+    <p><b>典型场景：</b>一次调用超时之后，同一个请求再发一遍。</p>
+  </div>
+  <div className="read-side read-side-a">
+    <div className="read-side-tag">Fencing Token</div>
+    <div className="read-side-name">是不是当前这一代？</div>
+    <p><b>问：</b>发出这次写入的人，还是不是当前这一代的执行者？</p>
+    <p><b>用来：</b>拒绝过期的主人。</p>
+    <p><b>典型场景：</b>租约过期、run 已换了执行者，旧执行者迟到的写入。</p>
+  </div>
+</div>
+
+前者用来识别重复，后者用来拒绝过期的主人。
+
+## Raft 的任期号，和门禁换卡
+
+Raft 里有一个相近的设计。Diego Ongaro 和 John Ousterhout 写道，term 在 Raft 中充当逻辑时钟，用来发现过时的信息，比如 stale leaders。并且：
+
+> If a server receives a request with a stale term number, it rejects the request.
+
+任期号和 fencing token 不是同一个协议里的同一个字段，但它们共享一个想法：**不要试图证明旧的领导者已经停下，而是给每一代一个更大的编号，让接收方拒绝来自旧世代的请求。**
+
+<div className="read-compare read-three">
+  <div className="read-side read-side-a">
+    <div className="read-side-tag">分布式租约</div>
+    <div className="read-side-name">fencing token</div>
+    <p><b>编号：</b>锁服务每发一次租约，token 递增。</p>
+    <p><b>谁来拒绝：</b>被写入的存储。</p>
+    <p><b>旧世代：</b>token 倒退的写入被拒绝。</p>
+  </div>
+  <div className="read-side read-side-b">
+    <div className="read-side-tag">Raft</div>
+    <div className="read-side-name">term 任期号</div>
+    <p><b>编号：</b>任期号随时间单调增加，充当逻辑时钟。</p>
+    <p><b>谁来拒绝：</b>收到请求的 server。</p>
+    <p><b>旧世代：</b>带着过时任期号的请求被拒绝。</p>
+  </div>
+  <div className="read-side read-side-c">
+    <div className="read-side-tag">类比</div>
+    <div className="read-side-name">门禁换卡</div>
+    <p><b>编号：</b>每次换发，卡的代数加一。</p>
+    <p><b>谁来拒绝：</b>门和它的读卡器。</p>
+    <p><b>旧世代：</b>旧卡还在手里，也刷不开门。</p>
+  </div>
+</div>
+
+也可以把它想成换发门禁。旧卡还在原来那个人手里，并不代表门还会开。门要记住当前有效的是哪一代卡。如果门不检查代数，换卡这个动作本身并不能阻止旧卡刷开。
+
+<div className="seh-fig">
+<span className="seh-swap">
+  <img className="seh-on-light" src="/images/posts/lease-fencing/04-gate-card-light.svg" alt="类比图：门禁记住当前有效的是第 7 代卡，旧的第 6 代卡被拒绝，新的第 7 代卡放行" />
+  <img className="seh-on-dark" src="/images/posts/lease-fencing/04-gate-card-dark.svg" alt="" />
+</span>
+<p className="seh-caption">图 4（动画，比喻）：换卡不会让旧卡失效，让它失效的是门记着当前的代数。</p>
+</div>
+
+<div className="seh-keyline">
+不要试图证明旧的领导者已经停下，而是给每一代一个更大的编号，让接收方拒绝来自旧世代的请求。
+</div>
+
+## 留给你的问题
+
+<div className="read-pause">
+  <div className="read-pause-tag">独立思考题</div>
+  <p>fencing token 能保护的，是那个愿意检查 token、并拒绝倒退 token 的存储。如果旧 worker 迟到的动作不是写你的数据库，而是对一个外部系统产生副作用，例如在 sandbox 外调用一个第三方接口，或者向用户的仓库推送，而那个外部系统既不认识你的世代号，也不会替你拒绝旧世代，你准备把这道检查放在哪里？</p>
+  <p>如果这道检查放不进去，接管之后你愿意留下哪一种风险：</p>
+</div>
+
+<div className="read-compare">
+  <div className="read-side read-side-a">
+    <div className="read-side-tag">风险 A</div>
+    <div className="read-side-name">旧执行者的迟到副作用仍然生效</div>
+  </div>
+  <div className="read-side read-side-b">
+    <div className="read-side-tag">风险 B</div>
+    <div className="read-side-name">新执行者在确认旧副作用之前先停住</div>
+  </div>
+</div>
+
+## 参考
+
+- Martin Kleppmann，[How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)，2016-02-08。停顿、网络延迟、fencing token 的定义与「存储要主动检查」的两段原文均出自此文。
+- Diego Ongaro、John Ousterhout，[In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)（Raft 论文）。term 作为逻辑时钟，以及「stale term number」的原文出自此文。
